@@ -1,0 +1,738 @@
+\pdfgentounicode=1
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\emergencystretch=2em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\RW}{\mathrm{RW}}
+\newcommand{\Zpot}{\mathrm{Z}}
+\newcommand{\BH}{\mathrm{BH}}
+\newcommand{\ECO}{\mathrm{ECO}}
+\newcommand{\Dir}{\mathrm{Dir}}
+\newcommand{\Neu}{\mathrm{Neu}}
+\newcommand{\RG}{\mathrm{RG}}
+\newcommand{\FD}{\mathrm{FD}}
+\newcommand{\SPA}{\mathrm{SPA}}
+\newcommand{\tid}{\mathrm{tid}}
+\newcommand{\orb}{\mathrm{orb}}
+\newcommand{\tot}{\mathrm{tot}}
+\newcommand{\insp}{\mathrm{insp}}
+\newcommand{\reg}{\mathrm{reg}}
+\newcommand{\ext}{\mathrm{ext}}
+\newcommand{\intt}{\mathrm{int}}
+\newcommand{\pole}{\mathrm{pole}}
+\newcommand{\sync}{\mathrm{sync}}
+\newcommand{\ISCO}{\mathrm{ISCO}}
+\newcommand{\Pl}{\mathrm{Pl}}
+
+\title{Exact Darboux Ladders for Relativistic Tidal Love Numbers, Reflective Compactness Scaling, Horizon Tidal Heating, and Inspiral Dephasing}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}}
+\date{December 27, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Static tidal Love numbers of four-dimensional black holes vanish identically, whereas higher-dimensional black holes, material stars, and horizonless compact objects exhibit rich conservative and dissipative tidal responses. We prove five analytical results. First, exact first-order Darboux ladders and hypergeometric polynomials unify vanishing static Love numbers across all spins $s\in\{0,1,2\}$ in four dimensions, yield the $D$-dimensional law $k_\ell^{(0,D)}\propto\tan(\pi\ell/(D-3))$, and give the exact rational half-integer renormalization-group beta function $\beta_{m+1/2}^{\RG}$. Second, exact Wronskian quadratures and Chandrasekhar's static Darboux map prove a Dirichlet logarithmic versus Neumann linear ECO dichotomy with exact harmonic constants ($H_2=3/2$, $H_4=25/12$, $2H_\ell$, Zerilli $7/3$) and Robin resonance poles. Third, we prove the exact M\"obius Wronskian $-(128/5)C^{10}(1-2C)^3$ and bounded-$y_R$ collapse $k_2\sim\frac{1}{5}(1-2C)^2$. Fourth and fifth, we derive Kerr superradiant tidal heating, its greybody fluctuation--dissipation identity, and marginalized Fisher bounds for GW170817, Einstein Telescope, and LISA.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+The linear multipolar response of a self-gravitating body to an external tidal field, introduced in Newtonian elasticity by Love \cite{Love1909} and formulated in general relativity through metric perturbation theory \cite{ReggeWheeler57,Zerilli70,Chandrasekhar75,Chandrasekhar83Book}, has become one of the sharpest probes of strong-field gravity and dense matter. Flanagan and Hinderer \cite{FlanaganHinderer08,Hinderer08}, Binnington and Poisson \cite{BinningtonPoisson09}, and Damour and Nagar \cite{DamourNagar09} established the relativistic definition of electric and magnetic tidal Love numbers for compact stars (extended to realistic equations of state, quark stars, I--Love--Q relations, and slow rotation in \cite{PostnikovPrakashLattimer10,HindererLackeyLangRead10,YagiYunes13,PaniGualtieriFerrari15} and \cite{LandryPoisson15,Poisson15}). For four-dimensional asymptotically flat black holes, however, all static tidal Love numbers vanish identically \cite{BinningtonPoisson09,DamourNagar09,DamourLecian09,Gurlebeck15}, a striking fine-tuning in effective worldline field theory \cite{KolSmolkin12,Porto16,IvanovZhou23} traced to hidden ladder and $SL(2,\R)$ Love symmetries of static black-hole perturbation equations \cite{LeTiecCasals21,LeTiecCasalsFranzin21,Chia21,CharalambousDubovskyIvanov21a} (see \cite{CharalambousDubovskyIvanov21b,HuiJoycePencoSantoniSolomon21,HuiJoycePencoSantoniSolomon22,CharalambousDubovskyIvanov22}).
+
+By contrast, replacing the event horizon by a reflective surface or exotic compact object (ECO) at microscopic compactness gap $\epsilon = r_0/(2M) - 1 > 0$ breaks horizon regularity and generates nonzero Love numbers \cite{CardosoFranzinMaselli17,CardosoPani19,MaselliPaniCardoso18}, while material fluid spheres obey Buchdahl's relativistic compactness ceiling $C < 4/9$ \cite{Buchdahl59}. At nonzero tidal frequency $\omega$, even vacuum black holes possess a strictly nonzero dissipative tidal response—horizon tidal heating and torquing \cite{HawkingHartle72,Hartle73,Hartle74,Teukolsky73} governed by the Teukolsky equation \cite{PressTeukolsky73,TeukolskyPress74} and low-frequency absorption \cite{Unruh76,Page76a}—which enters post-Newtonian binary inspirals at $2.5\mathrm{PN}$ order for spinning Kerr holes and $4\mathrm{PN}$ order for Schwarzschild holes \cite{TagoshiManoTakasugi97,Alvi01,Poisson04,ChatziioannouPoissonYunes13} (modeled in effective worldline theory in \cite{SakethSteinhoffVinesBuonanno23}). Observationally, the binary neutron-star merger GW170817 constrained the combined $5\mathrm{PN}$ tidal deformability to $\tilde{\Lambda} \le 720$ \cite{Favata14,Abbott17GW170817,Abbott18GW170817EOS,Abbott19GW170817Props}, while third-generation detectors such as Einstein Telescope \cite{Maggiore20ET} and space-based LISA extreme mass-ratio inspirals (EMRIs) \cite{CutlerFlanagan94,Babak17LISAEMRI} will probe tidal deformability and horizon absorption with high sensitivity.
+
+Building on this literature—where four-dimensional static vanishing \cite{BinningtonPoisson09,DamourNagar09,LeTiecCasals21,Chia21}, higher-dimensional Love numbers \cite{KolSmolkin12,HuiJoycePencoSantoniSolomon21}, logarithmic ECO scaling \cite{CardosoFranzinMaselli17}, Kerr near-zone dissipation \cite{Chia21,CharalambousDubovskyIvanov21a}, low-frequency absorption \cite{Unruh76,Page76a}, and the incompressible junction \cite{DamourNagar09,PostnikovPrakashLattimer10} are established—we establish five unified structural and quantitative results:
+\begin{enumerate}
+\item We unify four-dimensional vanishing for all spins $s\in\{0,1,2\}$ via explicit first-order Darboux ladders and terminating Regge--Wheeler hypergeometric polynomials, re-derive the $D$-dimensional tangent spectrum $k_\ell^{(0,D)}$, and prove the exact rational half-integer renormalization-group (RG) beta function $\beta_{m+1/2}^{\RG}$ from pole cancellation.
+\item For reflective horizonless compact objects at $r_0 = 2M(1+\epsilon)$, we prove exact Wronskian quadratures across all spins $s\in\{0,1,2\}$ and multipoles $\ell\ge s$, obtain exact harmonic-number subleading constants ($H_2, H_4, 2H_\ell$), derive the exact negative Robin surface-mode resonance pole, and apply Chandrasekhar's static Darboux transform to map the axial Regge--Wheeler constant $H_4 = 25/12$ to the even-parity Zerilli electric constant $7/3$ and exact electric deformability $\Lambda_{\ECO}^{\mathrm{E},\Dir}(\epsilon)$.
+\item Treating the Hinderer--Damour--Nagar quadrupolar formula $k_2(C,y_R)$ as a M\"obius map in $y_R$, we prove its exact monomial Wronskian determinant $-(128/5)C^{10}(1-2C)^3 < 0$, establish universal $y_R$-independent $\frac{1}{5}(1-2C)^2$ collapse for bounded-$y_R$ exterior matching families as $C\to\frac{1}{2}^-$, and benchmark the exact incompressible Schwarzschild-interior star up to the Buchdahl ceiling $C < 4/9$.
+\item From the exact horizon-ingoing near-zone Teukolsky solution and $\ell\to\ell+\varepsilon$ analytic continuation, we isolate the purely imaginary dissipative response $\mathcal{F}_{\ell m}^{(s),\mathrm{Kerr}}(\omega)$ with superradiant sign reversal at $\omega = m\Omega_H$, and prove the exact fluctuation--dissipation proportionality linking $\operatorname{Im}\mathcal{F}_{\ell m}^{(s),\mathrm{Kerr}}$ directly to low-frequency greybody probabilities.
+\item We certify exact stationary-phase approximation (SPA) double integrals for $5\mathrm{PN}$ tidal and $2.5\mathrm{PN}/4\mathrm{PN}$ horizon-heating phases, derive an exact elementary white-noise Cram\'er--Rao floor, and evaluate marginalized three-parameter Fisher bounds comparing Kerr black holes against electric Zerilli-Dirichlet ECOs across GW170817, Einstein Telescope, and LISA.
+\end{enumerate}
+
+These five analytical theorems are proved in \Cref{sec:darboux,sec:eco,sec:fluid,sec:kerr,sec:fisher}, accompanied by $75$-digit \texttt{python-flint} ARB certifications of every closed-form identity and double-precision DOP853 ODE checks across twelve vector figures (\Cref{sec:numerics}).
+
+\subsection{Spacetime conventions and static perturbation equations}\label{sec:setup}
+
+Throughout \Cref{sec:darboux,sec:eco,sec:fluid,sec:kerr} we work in geometric units $G = c = 1$ (restoring physical units explicitly in \Cref{sec:fisher}). In $D \ge 4$ spacetime dimensions \leavevmode\phantomsection\label{nt:dimD}with codimension parameter \leavevmode\phantomsection\label{nt:ncod}$n := D - 3 \ge 1$ and horizon radius $r_s > 0$ \leavevmode\phantomsection\label{nt:rs}, the Schwarzschild--Tangherlini exterior ($r > r_s$ \leavevmode\phantomsection\label{nt:rcoord}) has metric $ds^2 = -f_D(r)\,dt^2 + f_D(r)^{-1}\,dr^2 + r^2\,d\Omega_{D-2}^2$ with lapse \leavevmode\phantomsection\label{nt:fD}$f_D(r) := 1 - (r_s/r)^n$. Setting the dimensionless radial coordinate \leavevmode\phantomsection\label{nt:ucoord}$u := (r/r_s)^n \in (1,\infty)$ and \leavevmode\phantomsection\label{nt:zcoord}$z := 2u - 1 \in (1,\infty)$ (so in $D=4$ of mass $M > 0$ \leavevmode\phantomsection\label{nt:Mmass}, $r_s = 2M$, $u = r/(2M)$, $z = r/M - 1$), a static massless scalar harmonic of degree $\ell \in \N_+$ \leavevmode\phantomsection\label{nt:ell}with effective multipole \leavevmode\phantomsection\label{nt:lhat}$\hat{\ell} := \ell/n$ obeys
+\begin{equation}\label{eq:ddim_scalar_ode}
+\frac{d}{du}\!\left(u(u-1)\frac{d\phi}{du}\right) - \hat{\ell}(\hat{\ell}+1)\,\phi = 0
+\;\Longleftrightarrow\;
+\frac{d}{dz}\!\left((z^2-1)\frac{d\phi}{dz}\right) - \hat{\ell}(\hat{\ell}+1)\,\phi = 0.
+\end{equation}
+In four dimensions ($D=4$), static perturbations of spin weight $s \in \{0,1,2\}$ \leavevmode\phantomsection\label{nt:spin}and multipole $\ell \ge s$ satisfy the static Regge--Wheeler master equation \cite{ReggeWheeler57,Chandrasekhar83Book}
+\begin{equation}\label{eq:rw_static_ode}
+u(u-1)\frac{d^2\psi}{du^2} + \frac{d\psi}{du} - \left(\ell(\ell+1) + \frac{1-s^2}{u}\right)\psi = 0,
+\end{equation}
+while the static even-parity (electric) gravitational metric potential $\delta g_{tt} = -f_4(r)H(r)Y_{\ell m}$ \cite{Hinderer08,BinningtonPoisson09} satisfies the $m=2$ associated Legendre equation
+\begin{equation}\label{eq:elec_metric_ode}
+(z^2-1)\frac{d^2 H}{dz^2} + 2z\frac{dH}{dz} - \left(\ell(\ell+1) + \frac{4}{z^2-1}\right)H = 0.
+\end{equation}
+For any static exterior solution $\phi(u) = c_{\mathrm{src}}\,u^{\hat{\ell}}(1 + O(u^{-1})) + c_{\mathrm{resp}}\,u^{-\hat{\ell}-1}(1 + O(u^{-1}))$ ($u\to\infty$), we define the dimensionless static scalar Love number \leavevmode\phantomsection\label{nt:klD}$k_\ell^{(0,D)} := c_{\mathrm{resp}}/c_{\mathrm{src}}$, and analogously for the Regge--Wheeler master field $\psi(u) = c_{\mathrm{src}}\,u^{\ell+1}(1+O(u^{-1})) + c_{\mathrm{resp}}\,u^{-\ell}(1+O(u^{-1}))$.
+
+\section{Darboux Ladders, 4D Vanishing, and $D$-Dimensional RG Running}\label{sec:darboux}
+
+We unify the vanishing of four-dimensional black-hole Love numbers across all integer spins with the exact $D$-dimensional tangent spectrum and half-integer RG beta function.
+
+\begin{theorem}[Darboux ladders, 4D static polynomials, $D$-dimensional Love numbers, and RG beta function]\label{thm:darboux_ddim}
+Let $z > 1$, $u = (z+1)/2 > 1$, and define the weighted static Hamiltonian and first-order Darboux ladder operators
+\begin{equation}\label{eq:darboux_ops}
+\begin{aligned}
+\mathcal{H}_\ell &:= -(z^2-1)\!\left[(z^2-1)\frac{d^2}{dz^2} + 2z\frac{d}{dz} - \ell(\ell+1)\right], \\
+D_\ell^+ &:= (z^2-1)\frac{d}{dz} + (\ell+1)z, \qquad
+D_\ell^- := -(z^2-1)\frac{d}{dz} + \ell z.
+\end{aligned}
+\end{equation}
+\begin{enumerate}
+\item \emph{(Exact Darboux factorization and 4D vanishing across all spins)} For every integer $\ell \ge 0$, the operators~\eqref{eq:darboux_ops} satisfy the exact operator identities
+\begin{equation}\label{eq:darboux_factor}
+D_{\ell+1}^- D_\ell^+ = \mathcal{H}_\ell + (\ell+1)^2, \qquad
+D_\ell^+ D_{\ell+1}^- = \mathcal{H}_{\ell+1} + (\ell+1)^2, \qquad
+D_\ell^+ \mathcal{H}_\ell = \mathcal{H}_{\ell+1} D_\ell^+.
+\end{equation}
+For every $m \in \{0,1,2\}$ \leavevmode\phantomsection\label{nt:mspin}and $\ell \ge m$, the static associated Legendre equation $\mathcal{H}_\ell \Phi = -m^2 \Phi$ has ground-state kernel $\ker(D_m^-) = \operatorname{span}\{(z^2-1)^{m/2}\}$ and unique horizon-regular solution $\Phi_{\reg}^{(\ell,m)}(z) \propto D_{\ell-1}^+\cdots D_m^+(z^2-1)^{m/2} \propto P_\ell^m(z)$ \leavevmode\phantomsection\label{nt:Plm}, containing zero decaying $z^{-\ell-1}$ tail. Likewise, for every spin $s \in \{0,1,2\}$ and $\ell \ge s$, the unique horizon-regular solution of the static Regge--Wheeler equation~\eqref{eq:rw_static_ode} is the terminating hypergeometric polynomial
+\begin{equation}\label{eq:rw_poly}
+\psi_1^{(s,\ell)}(u) = u^{\ell+1}\,{}_2F_1\!\left(-\ell-s,\ -\ell+s;\ -2\ell;\ \frac{1}{u}\right) = \sum_{k=0}^{\ell-s} \frac{(-\ell-s)_k(-\ell+s)_k}{(-2\ell)_k\,k!}\,u^{\ell+1-k},
+\end{equation}
+with $\psi_1^{(s,\ell)}(1) = \frac{(\ell-s)!(\ell+s)!}{(2\ell)!} > 0$ and zero $u^{-\ell}$ tail. Hence all static 4D black-hole Love numbers vanish identically ($k_\ell^{\BH} = 0$) for scalar ($s=0$), electromagnetic ($s=1$), and both electric ($H \propto P_\ell^2$) and magnetic ($\psi_{\RW} \propto \psi_1^{(2,\ell)}$) gravitational perturbations.
+\item \emph{(Exact $D$-dimensional tangent law)} In $D \ge 4$ dimensions with $\hat{\ell} = \ell/(D-3) \notin \N_0 + \frac{1}{2}$, the unique horizon-regular static scalar solution $\phi_{\reg}(u) = {}_2F_1(-\hat{\ell},\hat{\ell}+1;1;1-u)$ yields the exact static Love number
+\begin{equation}\label{eq:ddim_tangent}
+k_\ell^{(0,D)} = \frac{\Gamma(\hat{\ell}+1)^4}{2\pi\,\Gamma(2\hat{\ell}+1)\Gamma(2\hat{\ell}+2)}\,\tan(\pi\hat{\ell}).
+\end{equation}
+In particular, $k_\ell^{(0,D)} = 0$ if and only if $\hat{\ell} \in \N_+$ (all $\ell\ge 1$ in $D=4$; all even $\ell$ in $D=5$), while for every non-half-integer $\hat{\ell} \notin \N_+$, $k_\ell^{(0,D)}$ is finite and nonzero, alternating sign across each half-integer interval.
+\item \emph{(Exact rational half-integer RG beta function)} Whenever $\hat{\ell} = m + \frac{1}{2}$ ($m \in \N_0$, e.g.\ all odd $\ell = 2m+1$ in $D=5$), the pole of~\eqref{eq:ddim_tangent} cancels against the $k = 2m+2$ term of the growing series, producing exact logarithmic running of the normalized regular solution $\phi_{\reg}(u)/C_0 = u^{\hat{\ell}}\bigl(\sum_{k=0}^{2m+1} a_k u^{-k}\bigr) + u^{-\hat{\ell}-1}\bigl(\beta_{m+1/2}^{\RG}\ln u + O(1)\bigr)$ ($C_0 = \Gamma(2\hat{\ell}+1)/\Gamma(\hat{\ell}+1)^2$) with exact positive rational beta function
+\begin{equation}\label{eq:rg_beta_exact}
+\beta_{m+1/2}^{\RG} = \frac{\Gamma(m+3/2)^4}{\pi^2\,\Gamma(2m+2)\Gamma(2m+3)} = \frac{\bigl((2m+1)!!\bigr)^4}{16^{m+1}\,(2m+1)!\,(2m+2)!}.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1)~Expanding $D_{\ell+1}^- D_\ell^+ = [-(z^2-1)\partial_z + (\ell+1)z][(z^2-1)\partial_z + (\ell+1)z]$ on any $C^2$ function yields
+\begin{align*}
+D_{\ell+1}^- D_\ell^+ &= -(z^2-1)^2\partial_z^2 - 2z(z^2-1)\partial_z - (\ell+1)(z^2-1) + (\ell+1)^2 z^2 \\
+&= -(z^2-1)\!\left[(z^2-1)\partial_z^2 + 2z\partial_z - \ell(\ell+1)\right] + (\ell+1)^2 = \mathcal{H}_\ell + (\ell+1)^2,
+\end{align*}
+since $-(\ell+1)(z^2-1) + (\ell+1)^2 z^2 = \ell(\ell+1)(z^2-1) + (\ell+1)^2$. Replacing $\ell+1 \to \ell$ and reversing the sign of $\partial_z$ gives $D_\ell^+ D_{\ell+1}^- = \mathcal{H}_{\ell+1} + (\ell+1)^2$, whence $D_\ell^+ \mathcal{H}_\ell = D_\ell^+ (D_{\ell+1}^- D_\ell^+ - (\ell+1)^2) = (D_\ell^+ D_{\ell+1}^- - (\ell+1)^2)D_\ell^+ = \mathcal{H}_{\ell+1} D_\ell^+$, proving~\eqref{eq:darboux_factor}. For $\ell = m$, $\mathcal{H}_m + m^2 = D_{m-1}^+ D_m^-$, and $D_m^- (z^2-1)^{m/2} = -(z^2-1)mz(z^2-1)^{m/2-1} + mz(z^2-1)^{m/2} = 0$. Applying $D_{\ell-1}^+\cdots D_m^+$ inductively preserves regularity at $z = 1$ (since $z^2-1$ vanishes there) and generates a polynomial of degree $\ell - m$ times $(z^2-1)^{m/2}$ proportional to $P_\ell^m(z)$ (with even $m=0,2$ pure polynomials in $z$), which has zero $z^{-\ell-1}$ term. For~\eqref{eq:rw_static_ode}, substituting $\psi(u) = \sum_{k\ge 0} c_k u^{\ell+1-k}$ yields the exact two-term recurrence $k(k-2\ell-1)c_k = [(k-\ell-1)^2 - s^2]c_{k-1} = (k-\ell-1-s)(k-\ell-1+s)c_{k-1}$, which terminates at $k = \ell - s$ with lowest power $u^{s+1}$, proving~\eqref{eq:rw_poly}. Evaluating at $u = 1$ via Chu--Vandermonde summation gives ${}_2F_1(-\ell-s,-\ell+s;-2\ell;1) = \frac{(-\ell+s)_{\ell-s}}{(-2\ell)_{\ell-s}} = \frac{(\ell+s)!(\ell-s)!}{(2\ell)!}$.
+
+(2)~Setting $w = 1 - u \in (-\infty,0)$ transforms~\eqref{eq:ddim_scalar_ode} into the Gauss hypergeometric equation with parameters $(-\hat{\ell},\hat{\ell}+1;1)$, whose unique solution analytic at $u=1$ ($\phi_{\reg}(1)=1$) is ${}_2F_1(-\hat{\ell},\hat{\ell}+1;1;1-u)$. Applying Gauss's linear connection formula (with $-w = u-1 > 0$) followed by Pfaff's transformation ${}_2F_1(\alpha,\beta;\gamma;\frac{1}{1-u}) = (\frac{u}{u-1})^\alpha {}_2F_1(\alpha,\gamma-\beta;\gamma;\frac{1}{u})$ cancels every $(u-1)$ factor identically:
+\[
+\phi_{\reg}(u) = \frac{\Gamma(2\hat{\ell}+1)}{\Gamma(\hat{\ell}+1)^2}\,u^{\hat{\ell}}\,{}_2F_1\!\left(-\hat{\ell},-\hat{\ell};-2\hat{\ell};\frac{1}{u}\right)
++ \frac{\Gamma(-2\hat{\ell}-1)}{\Gamma(-\hat{\ell})^2}\,u^{-\hat{\ell}-1}\,{}_2F_1\!\left(\hat{\ell}+1,\hat{\ell}+1;2\hat{\ell}+2;\frac{1}{u}\right).
+\]
+Dividing the decaying coefficient by the growing coefficient and applying Euler's reflection identities $\Gamma(-\hat{\ell})^{-1} = -\pi^{-1}\sin(\pi\hat{\ell})\Gamma(\hat{\ell}+1)$ and $\Gamma(-2\hat{\ell}-1) = \pi/[\sin(2\pi\hat{\ell})\Gamma(2\hat{\ell}+2)]$ yields
+\[
+k_\ell^{(0,D)} = \frac{\Gamma(-2\hat{\ell}-1)\Gamma(\hat{\ell}+1)^2}{\Gamma(2\hat{\ell}+1)\Gamma(-\hat{\ell})^2}
+= \frac{\Gamma(\hat{\ell}+1)^4}{\Gamma(2\hat{\ell}+1)\Gamma(2\hat{\ell}+2)}\,\frac{\sin^2(\pi\hat{\ell})}{\pi\sin(2\pi\hat{\ell})},
+\]
+which simplifies via $\sin(2\pi\hat{\ell}) = 2\sin(\pi\hat{\ell})\cos(\pi\hat{\ell})$ to~\eqref{eq:ddim_tangent}.
+
+(3)~Set $\hat{\ell} = m + \frac{1}{2} + \delta$ ($\delta\to 0$). In~\eqref{eq:ddim_tangent}, $\tan(\pi\hat{\ell}) = -\frac{1}{\pi\delta} + O(\delta)$, so the decaying term contributes $-R_m\delta^{-1} u^{-m-3/2-\delta} = (-R_m\delta^{-1} + R_m\ln u + O(1))u^{-m-3/2}$ with $R_m = \frac{\Gamma(m+3/2)^4}{2\pi^2\Gamma(2m+2)\Gamma(2m+3)}$. Simultaneously, the $k = 2m+2$ term of the growing series ${}_2F_1(-\hat{\ell},-\hat{\ell};-2\hat{\ell};1/u)$ has simple pole $+R_m\delta^{-1} u^{m+1/2+\delta - (2m+2)} = (+R_m\delta^{-1} + R_m\ln u + O(1))u^{-m-3/2}$. The $\delta^{-1}$ poles cancel identically, leaving $+2R_m\ln u$ with $\beta_{m+1/2}^{\RG} = 2R_m$; substituting $\Gamma(m+3/2) = \frac{(2m+1)!!}{2^{m+1}}\sqrt{\pi}$ gives the rational form~\eqref{eq:rg_beta_exact}.
+\end{proof}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig01_darboux_ladder_polynomials_4d.pdf}
+\caption{Exact 4D horizon-regular polynomials and $D$-dimensional static Love number spectrum (\Cref{thm:darboux_ddim}). (a)~Normalized regular solutions $\psi_1^{(s,2)}(u)/u^3$ ($s=0,1,2$, verified to $1.86\times 10^{-72}$ in ARB) versus singular branch $Q_2(2u-1)$ diverging logarithmically at $u=1$. (b)~Exact tangent spectrum~\eqref{eq:ddim_tangent} across effective multipole $\hat{\ell}=\ell/(D-3)$, showing exact zeros ($D=4$; even $\ell$ in $D=5$), half-integer RG poles, and finite nonzero higher-dimensional cases.}
+\label{fig:darboux_ddim}
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig02_ddim_rg_running_beta.pdf}
+\caption{Logarithmic RG running in $D=5$ and exact rational beta function (\Cref{thm:darboux_ddim}(3)). (a)~Stripped tail $u^{3/2}[\phi_{\reg}/C_0 - \phi_{\mathrm{src}}]$ for $D=5$, $\ell=1$ ($\hat{\ell}=1/2$) matching the exact logarithmic slope $\beta_{1/2}^{\RG} = +1/32 = +0.03125$, compared against the identically vanishing $D=5$, $\ell=2$ ($\hat{\ell}=1$) tail. (b)~Super-exponential decay of $\beta_{m+1/2}^{\RG}$~\eqref{eq:rg_beta_exact} across $m=0,\dots,6$ (ARB-verified to $2.07\times 10^{-75}$).}
+\label{fig:ddim_rg}
+\end{figure}
+
+\section{Reflective-Surface Compactness Scaling and Robin Resonances}\label{sec:eco}
+
+When the event horizon at $u = 1$ is replaced by a physical reflective surface at $u_0 := 1 + \epsilon$ \leavevmode\phantomsection\label{nt:epsgap}($\epsilon = r_0/(2M) - 1 > 0$), the singular second solution is no longer excluded, generating spin-dependent static Love numbers \cite{CardosoFranzinMaselli17,CardosoPani19}. We now determine their exact closed-form Wronskian representation, harmonic-number subleading constants, and Dirichlet--Neumann--Robin dichotomy.
+
+\begin{theorem}[Exact ECO Wronskian representation, harmonic constants, and Dirichlet--Neumann--Robin dichotomy]\label{thm:eco_compactness}
+Fix $s \in \{0,1,2\}$, $\ell \ge s$ ($\ell \ge 1$ for $s=0$), and a reflective surface at $u_0 = 1 + \epsilon$ ($\epsilon > 0$).
+\begin{enumerate}
+\item \emph{(Exact Wronskian second solution)} The unique decaying solution of~\eqref{eq:rw_static_ode} normalized by $\psi_2^{(s,\ell)}(u) = u^{-\ell}(1 + O(u^{-1}))$ as $u\to\infty$ is
+\begin{equation}\label{eq:wronskian_psi2}
+\psi_2^{(s,\ell)}(u) = (2\ell+1)\,\psi_1^{(s,\ell)}(u)\int_u^\infty \frac{t\,dt}{(t-1)\,\bigl[\psi_1^{(s,\ell)}(t)\bigr]^2}.
+\end{equation}
+For the fundamental dipole electromagnetic ($(1,1)$, $\psi_1^{(1,1)}=u^2$) and quadrupolar gravitational Regge--Wheeler ($(2,2)$, $\psi_1^{(2,2)}=u^3$) modes,~\eqref{eq:wronskian_psi2} evaluates in elementary closed form to
+\begin{equation}\label{eq:exact_R11_R22}
+\frac{\psi_2^{(1,1)}(u)}{\psi_1^{(1,1)}(u)} = 3\!\left(\ln\frac{u}{u-1} - \frac{1}{u} - \frac{1}{2u^2}\right), \qquad
+\frac{\psi_2^{(2,2)}(u)}{\psi_1^{(2,2)}(u)} = 5\!\left(\ln\frac{u}{u-1} - \sum_{j=1}^{4}\frac{1}{j\,u^j}\right).
+\end{equation}
+For scalar perturbations ($s=0$), $\phi_1^{(\ell)}(z) = P_\ell(z)$ and $\phi_2^{(\ell)}(z) = Q_\ell(z) = \frac{1}{2}P_\ell(z)\ln\frac{z+1}{z-1} - W_{\ell-1}(z)$ with exact Christoffel horizon value $W_{\ell-1}(1) = H_\ell := \sum_{j=1}^\ell j^{-1}$ \leavevmode\phantomsection\label{nt:Hell}.
+\item \emph{(Unified Dirichlet logarithmic vs.\ Neumann linear dichotomy)} Writing $\psi = \psi_1^{(s,\ell)} + k_\ell^{(s)}\psi_2^{(s,\ell)}$ and imposing Dirichlet ($\psi(u_0)=0$) versus Neumann ($\psi'(u_0)=0$) boundary conditions yields, as $\epsilon \to 0^+$, the exact opposite-sign scaling laws
+\begin{align}
+k_\ell^{(s),\Dir}(\epsilon) &= -\frac{\bigl[(\ell-s)!\,(\ell+s)!\bigr]^2}{(2\ell)!\,(2\ell+1)!}\,\frac{1}{\ln(1/\epsilon) - C_{\ell,s} + O(\epsilon)}, \label{eq:eco_dir_exact}\\
+k_\ell^{(s),\Neu}(\epsilon) &= +\frac{\bigl[(\ell-s)!\,(\ell+s)!\bigr]^2}{(2\ell)!\,(2\ell+1)!}\,\frac{\psi_1^{(s,\ell)\prime}(1)}{\psi_1^{(s,\ell)}(1)}\,\epsilon\bigl(1 + O(\epsilon\ln(1/\epsilon))\bigr), \label{eq:eco_neu_exact}
+\end{align}
+with exact harmonic-number subleading constants $C_{1,1} = H_2 = \frac{3}{2}$, $C_{2,2} = H_4 = \frac{25}{12}$, and $C_{\ell,0} = 2H_\ell$ (for scalar $\phi(u_0)=0$, where the Neumann prefactor replaces $\psi_1'/\psi_1$ by $2P_\ell'(1)/P_\ell(1) = \ell(\ell+1)$). In particular, for quadrupolar gravitational perturbations at a Planck-scale surface gap $\epsilon = 10^{-39}$, $k_2^{(2),\Dir}(10^{-39}) \approx -2.28\times 10^{-3}$ remains $O(10^{-3})$, whereas $k_2^{(2),\Neu}(10^{-39}) \approx +6\times 10^{-40}$ is suppressed by $37$ orders of magnitude.
+\item \emph{(Exact Robin sign reversal and surface-mode resonance pole)} Under general Robin surface impedance \leavevmode\phantomsection\label{nt:kapRob}$\psi'(u_0)/\psi(u_0) = \kappa \in \R$, the static Love number is the exact M\"obius function $k_\ell^{(s)}(\epsilon;\kappa) = -\bigl(\psi_1'(u_0) - \kappa\psi_1(u_0)\bigr)/\bigl(\psi_2'(u_0) - \kappa\psi_2(u_0)\bigr)$, vanishing uniquely at the black-hole impedance $\kappa_0(\epsilon) = \psi_1'(u_0)/\psi_1(u_0) > 0$ and diverging at the unique negative surface-mode resonance pole
+\begin{equation}\label{eq:robin_pole}
+\kappa_*(\epsilon) = \frac{\psi_2'(u_0)}{\psi_2(u_0)} = -\frac{1}{\epsilon\bigl(\ln(1/\epsilon) - C_{\ell,s}\bigr)} + O(1) < 0 \qquad (\epsilon \to 0^+).
+\end{equation}
+\item \emph{(Exact Chandrasekhar Darboux map to the electric Zerilli-Dirichlet ECO Love number)} For $\ell=2$, the static Chandrasekhar Darboux superpotential \leavevmode\phantomsection\label{nt:Wdarb}$W(r) := \frac{3M(r-2M)}{r^2(2r+3M)} + \frac{2}{M}$ satisfies $W^2 - \frac{dW}{dx} - \frac{4}{M^2} = V_{\RW}^{(2,2)}(r)$ and $W^2 + \frac{dW}{dx} - \frac{4}{M^2} = V_{\Zpot}^{(2)}(r)$ (with tortoise derivative $\frac{d}{dx} = (1-\frac{2M}{r})\frac{d}{dr}$), mapping $\psi_{\Zpot} = (\frac{d}{dx}+W)\psi_{\RW}$ onto the exact static even-parity Zerilli solutions $\psi_{\Zpot,1}, \psi_{\Zpot,2}$. Imposing Zerilli Dirichlet reflection $\psi_{\Zpot}(r_0)=0$ yields the exact ratio \leavevmode\phantomsection\label{nt:cZ}$c_{\Zpot}(\epsilon) := -\psi_{\Zpot,1}(r_0)/\psi_{\Zpot,2}(r_0) = -\bigl[5(\ln(1/\epsilon) - \frac{7}{3}) + O(\epsilon)\bigr]^{-1}$ (shifting the subleading constant from $H_4 = \frac{25}{12}$ to $H_4 + \frac{1}{4} = \frac{7}{3}$). Matching the $\ln(r/(r-2M))$ coefficient between $\psi_{\Zpot}$ and the Hinderer--Damour--Nagar electric potential $H(r)$ gives the exact electric tidal Love number and deformability \cite{CardosoFranzinMaselli17}
+\begin{equation}\label{eq:electric_eco_exact}
+\begin{aligned}
+k_2^{\mathrm{E},\Dir}(\epsilon) &= \frac{c_{\Zpot}(\epsilon)}{12(1+\epsilon)^5} = \frac{1}{20\bigl(7 + 3\ln\epsilon\bigr) + O(\epsilon)}, \\
+\Lambda_{\ECO}^{\mathrm{E},\Dir}(\epsilon) &= \frac{16}{9}\,c_{\Zpot}(\epsilon) = \frac{16}{15\bigl(7 + 3\ln\epsilon\bigr) + O(\epsilon)},
+\end{aligned}
+\end{equation}
+yielding $k_2^{\mathrm{E},\Dir}(10^{-39}) \approx -1.91\times 10^{-4}$ and $\Lambda_{\ECO}^{\mathrm{E},\Dir}(10^{-39}) \approx -4.07\times 10^{-3}$ at a Planck-scale gap.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1)~Rewriting~\eqref{eq:rw_static_ode} in Sturm--Liouville form $\frac{d}{du}\bigl(\frac{u-1}{u}\frac{d\psi}{du}\bigr) = \bigl(\frac{\ell(\ell+1)}{u^2}+\frac{1-s^2}{u^3}\bigr)\psi$ shows that the weighted Wronskian $\frac{u-1}{u}(\psi_1\psi_2' - \psi_1'\psi_2) = W_0$ is constant. Since $\psi_1 \sim u^{\ell+1}$ and $\psi_2 \sim u^{-\ell}$ as $u\to\infty$, matching the leading term gives $W_0 = -(2\ell+1)$, so $\frac{d}{du}(\psi_2/\psi_1) = -(2\ell+1)u/((u-1)\psi_1(u)^2)$. Integrating from $u$ to $\infty$ (using $\psi_2/\psi_1\to 0$) yields~\eqref{eq:wronskian_psi2}. For $(1,1)$ ($\psi_1 = u^2$) and $(2,2)$ ($\psi_1 = u^3$), changing variables to $y = 1/t \in (0, 1/u)$ gives
+\[
+\int_u^\infty \frac{t\,dt}{(t-1)t^{2(\ell+1)}} = \int_0^{1/u} \frac{y^{2\ell}}{1-y}\,dy = \int_0^{1/u}\left(\frac{1}{1-y} - \sum_{j=0}^{2\ell-1} y^j\right)dy = \ln\frac{u}{u-1} - \sum_{j=1}^{2\ell}\frac{1}{j\,u^j},
+\]
+proving~\eqref{eq:exact_R11_R22}. For $s=0$, Christoffel's polynomial identity $W_{\ell-1}(z) = \sum_{j=1}^\ell j^{-1} P_{j-1}(z)P_{\ell-j}(z)$ evaluated at $z=1$ (where $P_k(1) = 1$) gives $W_{\ell-1}(1) = H_\ell$.
+
+(2)~Set \leavevmode\phantomsection\label{nt:Ru}$R(u) := \psi_2^{(s,\ell)}(u)/\psi_1^{(s,\ell)}(u)$ in~\eqref{eq:wronskian_psi2}. Because $\psi_1^{(s,\ell)}(1) = \frac{(\ell-s)!(\ell+s)!}{(2\ell)!} > 0$, isolating the simple pole at $t = 1$ yields $R(1+\epsilon) = \frac{2\ell+1}{\psi_1(1)^2}\bigl(\ln(1/\epsilon) - C_{\ell,s} + O(\epsilon)\bigr)$, with $C_{1,1}=H_2$, $C_{2,2}=H_4$ immediately from~\eqref{eq:exact_R11_R22}. Imposing $\psi_1(u_0) + k^{\Dir}\psi_2(u_0) = 0$ gives $k^{\Dir} = -1/R(u_0)$, yielding~\eqref{eq:eco_dir_exact} since $\frac{\psi_1(1)^2}{2\ell+1} = \frac{[(\ell-s)!(\ell+s)!]^2}{(2\ell)!(2\ell+1)!}$. For Neumann ($\psi_1'(u_0) + k^{\Neu}\psi_2'(u_0) = 0$), differentiating $\psi_2 = \psi_1 R$ gives
+\[
+\psi_2'(u_0) = \psi_1'(u_0)R(u_0) - \frac{(2\ell+1)u_0}{\epsilon\,\psi_1(u_0)} = -\frac{2\ell+1}{\epsilon\,\psi_1(1)}\bigl(1 + O(\epsilon\ln(1/\epsilon))\bigr),
+\]
+so $k^{\Neu}(\epsilon) = -\psi_1'(u_0)/\psi_2'(u_0) = +\frac{\psi_1(1)\psi_1'(1)}{2\ell+1}\,\epsilon(1+O(\epsilon\ln(1/\epsilon)))$, proving~\eqref{eq:eco_neu_exact}. For scalar $\phi(z) = \frac{(\ell!)^2}{(2\ell)!}P_\ell(z) + c_Q Q_\ell(z)$ with $k_\ell^{(0)} = c_Q \frac{(\ell!)^2}{2(2\ell+1)!}$, evaluating $P_\ell/Q_\ell$ and $P_\ell'/Q_\ell'$ at $z_0 = 1+2\epsilon$ via $Q_\ell(1+2\epsilon)/P_\ell(1+2\epsilon) = \frac{1}{2}\ln(1/\epsilon) - H_\ell + O(\epsilon)$ gives $C_{\ell,0} = 2H_\ell$ and the identical prefactor $\frac{(\ell!)^4}{(2\ell)!(2\ell+1)!}$.
+
+(3)~Solving $(\psi_1' + k\psi_2') = \kappa(\psi_1 + k\psi_2)$ at $u_0$ yields the M\"obius ratio immediately, whose zero is $\kappa_0 = \psi_1'(u_0)/\psi_1(u_0)$ and whose unique pole is $\kappa_* = \psi_2'(u_0)/\psi_2(u_0) = \psi_1'(u_0)/\psi_1(u_0) + R'(u_0)/R(u_0) = -[\epsilon(\ln(1/\epsilon) - C_{\ell,s})]^{-1} + O(1)$.
+
+(4)~With $M = 1$ ($r = 2u$, $f = 1 - 2/r$), direct differentiation gives $f W'(r) = \frac{3f(-4r^2+9r+12)}{r^3(2r+3)^2}$, whence $W^2 - fW' - 4 = f(\frac{6}{r^2}-\frac{6}{r^3}) = V_{\RW}^{(2,2)}$ and $W^2 + fW' - 4 = f\frac{24r^3+24r^2+36r+18}{r^3(2r+3)^2} = V_{\Zpot}^{(2)}$ identically. Consequently $(-\partial_x + W)(\partial_x + W)\psi_{\RW} = (-\partial_x^2 + V_{\RW}^{(2,2)} + 4)\psi_{\RW} = 4\psi_{\RW}$, so $\psi_{\Zpot} := (\partial_x + W)\psi_{\RW}$ satisfies $(-\partial_x^2 + V_{\Zpot}^{(2)})\psi_{\Zpot} = 0$. Evaluating $\psi_{\Zpot,j} = (\partial_x + W)\psi_j^{(2,2)}$ at $u_0 = 1+\epsilon$ gives $\psi_{\Zpot,1}(u_0) = 2 + O(\epsilon)$ while $\partial_x\psi_2^{(2,2)} = -\frac{5}{2} + O(\epsilon\ln(1/\epsilon))$ shifts the constant inside $\psi_{\Zpot,2}(u_0) = 10(\ln(1/\epsilon) - \frac{25}{12}) - \frac{5}{2} + O(\epsilon\ln(1/\epsilon)) = 10(\ln(1/\epsilon) - \frac{7}{3}) + O(\epsilon\ln(1/\epsilon))$, yielding $c_{\Zpot}(\epsilon) = -\psi_{\Zpot,1}/\psi_{\Zpot,2} = -[5(\ln(1/\epsilon)-\frac{7}{3})+O(\epsilon)]^{-1}$. In the static $\ell=2$ electric metric basis $H_1(r) = r(r-2)$ and $H_2(r) = \frac{5}{8}Q_2^2(r-1) \sim r^{-3}$, the coefficient of $\ln(r/(r-2))$ in $H_2$ is $\frac{15}{16}H_1$, whereas in $\psi_{\Zpot,2}$ it is $5\psi_{\Zpot,1}$; cancellation of logarithmic terms in the gauge-invariant differential map $H \mapsto \psi_{\Zpot}$ fixes the relative normalization ratio $C_{\mathrm{rat}} = \frac{15/16}{5} = \frac{3}{16}$, so $H = H_1 + \frac{16}{3}c_{\Zpot}H_2$. Comparing $H(r) \sim r^2(1 + 2 k_2^{\mathrm{E}}(r_0/r)^5)$ with $r_0 = 2(1+\epsilon)$ yields $k_2^{\mathrm{E},\Dir}(\epsilon) = \frac{16 c_{\Zpot}}{3\cdot 64(1+\epsilon)^5} = \frac{c_{\Zpot}}{12(1+\epsilon)^5}$ and $\Lambda_{\ECO}^{\mathrm{E},\Dir}(\epsilon) = \frac{2}{3}k_2^{\mathrm{E},\Dir}(2(1+\epsilon))^5 = \frac{16}{9}c_{\Zpot}(\epsilon)$, proving~\eqref{eq:electric_eco_exact}.
+\end{proof}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig03_eco_compactness_scaling_dichotomy.pdf}
+\caption{Dirichlet--Neumann dichotomy and Robin surface-mode resonance (\Cref{thm:eco_compactness}). (a)~Exact Dirichlet logarithmic decay $|k_\ell^{(s),\Dir}(\epsilon)|$ versus Neumann linear decay $k_2^{(2),\Neu}(\epsilon) \sim \frac{3}{5}\epsilon$ down to Planck-scale surface gaps $\epsilon \sim 10^{-39}$. (b)~Exact Robin response $k_2^{(2)}(\epsilon=10^{-3};\kappa)$ showing sign reversal across the black-hole impedance $\kappa_0 \approx 3.00$ and the exact negative surface-mode pole $\kappa_* \approx -203.0$.}
+\label{fig:eco_dichotomy}
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig04_eco_harmonic_constants_subleading.pdf}
+\caption{Subleading harmonic-constant accuracy and multipole prefactors (\Cref{thm:eco_compactness}(1)--(2)). (a)~Relative error against the exact Wronskian $k_2^{(2),\Dir}(\epsilon)$: including $H_4 = 25/12$ improves accuracy from $O(|\ln\epsilon|^{-1})$ to $O(\epsilon/|\ln\epsilon|)$ across eight decades. (b)~Exact amplitude prefactors $[(\ell-s)!(\ell+s)!]^2/[(2\ell)!(2\ell+1)!]$ across $\ell \ge s$ for $s=0,1,2$.}
+\label{fig:eco_harmonic}
+\end{figure}
+
+\section{Relativistic Fluid Stars, M\"obius Wronskian, and Buchdahl Limit}\label{sec:fluid}
+
+For any spherical relativistic compact star of mass $M$, radius $R$, compactness \leavevmode\phantomsection\label{nt:Ccomp}$C := M/R \in (0,1/2)$, and exterior surface logarithmic derivative \leavevmode\phantomsection\label{nt:yR}$y_R := R H'(R^+)/H(R^+)$ of the $\ell=2$ electric metric perturbation~\eqref{eq:elec_metric_ode}, matching the interior solution onto $P_2^2(z)$ and $Q_2^2(z)$ at $z_R = 1/C - 1$ gives the Hinderer--Damour--Nagar formula \cite{Hinderer08,DamourNagar09}
+\begin{equation}\label{eq:k2_dn}
+k_2(C,y_R) = \frac{A(C) + B(C)\,y_R}{P(C) + Q(C)\,y_R},
+\end{equation}
+where
+\begin{align}\label{eq:ABPQ_def}
+A(C) &:= \frac{16}{5}C^5(1-2C)^2(1-C), \qquad
+B(C) := -\frac{8}{5}C^5(1-2C)^3, \nonumber\\
+P(C) &:= 12C - 48C^2 + 52C^3 - 8C^4 + 8C^5 + 6(1-2C)^2(1-C)\ln(1-2C), \nonumber\\
+Q(C) &:= -6C + 30C^2 - 44C^3 + 12C^4 + 8C^5 - 3(1-2C)^3\ln(1-2C).
+\end{align}
+We prove its exact M\"obius monotonicity, universal horizon collapse, and exact relativistic junction condition for the incompressible Schwarzschild-interior star up to the Buchdahl limit \cite{Buchdahl59}.
+
+\begin{theorem}[Exact M\"obius Wronskian, universal $\frac{1}{5}(1-2C)^2$ collapse, and Buchdahl star]\label{thm:fluid_buchdahl}
+Let $k_2(C,y_R)$ be defined by~\eqref{eq:k2_dn}--\eqref{eq:ABPQ_def} for $C\in(0,1/2)$.
+\begin{enumerate}
+\item \emph{(Exact monomial M\"obius Wronskian and strict monotonicity)} For every $C\in(0,1/2)$, the logarithmic terms cancel identically from the M\"obius Wronskian of~\eqref{eq:k2_dn}, yielding the exact monomial identity
+\begin{equation}\label{eq:mobius_wronskian}
+W_{\mathrm{M}}(C) := B(C)P(C) - A(C)Q(C) = -\frac{128}{5}\,C^{10}(1-2C)^3 < 0.
+\end{equation}
+Consequently, $\partial_{y_R} k_2(C,y_R) = W_{\mathrm{M}}(C)/\bigl(P(C)+Q(C)y_R\bigr)^2 < 0$ strictly everywhere away from the pole \leavevmode\phantomsection\label{nt:ypole}$y_{\pole}(C) := -P(C)/Q(C)$, and $k_2(C,y_R) = 0$ if and only if $y_R = y_{\BH}(C) := \frac{2(1-C)}{1-2C}$ \leavevmode\phantomsection\label{nt:yBH}(the horizon-regular black-hole branch $H_{\reg}^{(2)}(r) \propto r(r-2M)$).
+\item \emph{(Exact Newtonian limit and universal $y_R$-independent horizon collapse)} For every fixed $y_R \in \R$:
+\begin{align}
+\lim_{C\to 0^+} k_2(C,y_R) &= \frac{2 - y_R}{2(y_R + 3)} \qquad (y_R \neq -3), \label{eq:newt_limit}\\
+k_2(C,y_R) &= \frac{1}{5}(1-2C)^2 + O\!\left((1-2C)^3\right) \qquad (C \to \tfrac{1}{2}^-). \label{eq:univ_hor_collapse}
+\end{align}
+In particular, any exterior matching family whose surface logarithmic derivative $y_R$ remains bounded as $C \to \frac{1}{2}^-$ collapses universally onto $\frac{1}{5}(1-2C)^2$ independently of the interior structure (whereas isotropic relativistic fluid spheres obey Buchdahl's ceiling $C < 4/9$ \cite{Buchdahl59}, and reflective ECOs with $y_R = y_{\BH}(C) + O(1/|\ln\epsilon|)$ escape to the logarithmic scaling of \Cref{thm:eco_compactness}).
+\item \emph{(Exact relativistic junction condition for incompressible stars)} For a relativistic constant-density fluid sphere ($\rho(r) = \rho_0\mathbf{1}_{[0,R]}(r)$, $C \in (0,4/9)$), the $(1-2C)^{-1}$ metric factors cancel identically across the surface density discontinuity, giving the exact general-relativistic junction relation $y_R^{\ext} = y_R^{\intt} - 3$ \leavevmode\phantomsection\label{nt:yextint}for every $C\in(0,4/9)$ (recovering the exact Newtonian Kelvin--Love value $k_2(0) = 3/4$ at $y_R^{\intt} = 2$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1)~Notice that the $\ln(1-2C)$ terms in $P(C)$ and $Q(C)$ equal $\frac{15}{8C^5}A(C)\ln(1-2C)$ and $\frac{15}{8C^5}B(C)\ln(1-2C)$, respectively. Hence in $B(C)P(C) - A(C)Q(C)$ the logarithmic contribution is $\frac{15}{8C^5}(BA - AB)\ln(1-2C) \equiv 0$. For the remaining polynomial part $P_{\mathrm{pol}}(C) = 12C - 48C^2 + 52C^3 - 8C^4 + 8C^5$ and $Q_{\mathrm{pol}}(C) = -6C + 30C^2 - 44C^3 + 12C^4 + 8C^5$, direct expansion yields
+\begin{align*}
+(1-2C)P_{\mathrm{pol}}(C) + 2(1-C)Q_{\mathrm{pol}}(C)
+&= (12C - 72C^2 + 148C^3 - 112C^4 + 24C^5 - 16C^6) \\
+&\quad + (-12C + 72C^2 - 148C^3 + 112C^4 - 8C^5 - 16C^6) \\
+&= 16C^5 - 32C^6 = 16C^5(1-2C).
+\end{align*}
+Since $B(C)P(C) - A(C)Q(C) = -\frac{8}{5}C^5(1-2C)^2\bigl[(1-2C)P_{\mathrm{pol}}(C) + 2(1-C)Q_{\mathrm{pol}}(C)\bigr]$, multiplying by $-\frac{8}{5}C^5(1-2C)^2$ gives $W_{\mathrm{M}}(C) = -\frac{128}{5}C^{10}(1-2C)^3$, proving~\eqref{eq:mobius_wronskian}. Differentiating~\eqref{eq:k2_dn} gives $\partial_{y_R} k_2 = W_{\mathrm{M}}(C)/(P+Qy_R)^2 < 0$, and $A+By_R = 0 \iff y_R = -A/B = 2(1-C)/(1-2C)$.
+
+(2)~Expanding $\ln(1-2C) = -\sum_{k=1}^\infty \frac{(2C)^k}{k}$ through $O(C^5)$ cancels all terms of order $C, C^2, C^3, C^4$ in both $P(C)$ and $Q(C)$ identically, leaving $P(C) = \frac{48}{5}C^5 + O(C^6)$ and $Q(C) = \frac{16}{5}C^5 + O(C^6)$, while $A(C) = \frac{16}{5}C^5 + O(C^6)$ and $B(C) = -\frac{8}{5}C^5 + O(C^6)$; taking $C\to 0^+$ yields~\eqref{eq:newt_limit}. Setting \leavevmode\phantomsection\label{nt:deltahor}$\delta := 1-2C \to 0^+$ ($C = \frac{1-\delta}{2}$), we have $A(C) = \frac{1}{20}\delta^2 + O(\delta^3)$ and $B(C) = -\frac{1}{20}\delta^3 + O(\delta^4)$, while at $C = 1/2$, $P_{\mathrm{pol}}(1/2) = \frac{1}{4}$, $Q_{\mathrm{pol}}(1/2) = 0$, $P_{\mathrm{pol}}'(1/2) = \frac{3}{2}$, and $Q_{\mathrm{pol}}'(1/2) = -\frac{1}{2}$, with the logarithmic terms in $P(C)$ and $Q(C)$ of order $O(\delta^2\ln(1/\delta))$ and $O(\delta^3\ln(1/\delta))$, respectively. Consequently, for any fixed $y_R\in\R$, $P(C) + Q(C)y_R = \frac{1}{4} + \frac{y_R - 3}{4}\delta + O(\delta^2\ln(1/\delta))$, and dividing $A(C)+B(C)y_R$ by $P(C)+Q(C)y_R$ gives $k_2(C,y_R) = \frac{1}{5}\delta^2 + O(\delta^3)$, proving~\eqref{eq:univ_hor_collapse}.
+
+(3)~In the relativistic static $\ell=2$ interior perturbation equation \cite{Hinderer08,DamourNagar09}, $H'' + C_1 H' + C_0 H = 0$, the sole distributional contribution at the surface $r = R$ of a constant-density star ($\rho(r) = \rho_0\mathbf{1}_{[0,R]}(r)$, $p(R) = 0$) is the sound-speed term $+4\pi e^\lambda (\rho+p)(d\rho/dp)\,H$ in $C_0$. By the Tolman--Oppenheimer--Volkoff equation $p' = -\frac{1}{2}(\rho+p)\nu'$, we have $(\rho+p)(d\rho/dp) = -2\rho'/\nu' = +2\rho_0\delta(r-R)/\nu'(R)$. Integrating across $r = R$ using $e^{\lambda(R)} = (1-2C)^{-1}$ and $\nu'(R) = \frac{2M}{R^2(1-2C)}$ gives
+\[
+H'(R^+) - H'(R^-) = -\frac{8\pi\rho_0 e^{\lambda(R)}}{\nu'(R)}\,H(R) = -\frac{4\pi R^2\rho_0}{M}\,H(R) = -\frac{3}{R}\,H(R),
+\]
+since $M = \frac{4\pi}{3}R^3\rho_0$. Multiplying by $R/H(R)$ proves $y_R^{\ext} = y_R^{\intt} - 3$ identically for all $C\in(0,4/9)$.
+\end{proof}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig05_relativistic_k2_mobius_landscape.pdf}
+\caption{Exact M\"obius structure and universal horizon collapse of $k_2(C,y_R)$ (\Cref{thm:fluid_buchdahl}(1)--(2)). (a)~Exact curves $k_2(C,y_R)$ at fixed $y_R\in\{-1,0,1,2\}$ alongside the universal horizon envelope $\frac{1}{5}(1-2C)^2$ and Buchdahl limit $C=4/9$. (b)~Normalized ratio $k_2(C,y_R)/[\frac{1}{5}(1-2C)^2] \to 1$ as $\delta = 1-2C\to 0^+$ independently of $y_R$ (M\"obius Wronskian verified to $2.09\times 10^{-71}$ in ARB).}
+\label{fig:mobius_k2}
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig06_incompressible_buchdahl_star_ode.pdf}
+\caption{Exact relativistic incompressible star up to the Buchdahl limit (\Cref{thm:fluid_buchdahl}(3)). (a)~DOP853 integration of the exact Schwarzschild-interior Riccati ODE with junction $y_R^{\ext}=y_R^{\intt}-3$, flowing monotonically from the Newtonian Kelvin--Love limit $k_2(0)=3/4$ through $k_2(0.2)=0.1830$ down to $k_2(0.4435)=0.00181$ approaching the Buchdahl limit $C=4/9$ (where $k_2(4/9^-)\approx 0.00171$) \cite{DamourNagar09,PostnikovPrakashLattimer10}. (b)~Tidal deformability $\Lambda(C) = \frac{2}{3}k_2 C^{-5}$ overlaid on the published GW170817 $90\%$ upper limit $\tilde{\Lambda}\le 720$ \cite{Abbott17GW170817,Abbott19GW170817Props}.}
+\label{fig:buchdahl_star}
+\end{figure}
+
+\section{Kerr Dissipative Tidal Response, Superradiance, and Greybody Duality}\label{sec:kerr}
+
+Consider a rotating Kerr black hole of mass $M$, dimensionless spin \leavevmode\phantomsection\label{nt:chiKerr}$\chi := a/M \in [0,1)$, horizon factor \leavevmode\phantomsection\label{nt:kapKerr}$\kappa := \sqrt{1-\chi^2}\in(0,1]$, outer and inner horizons \leavevmode\phantomsection\label{nt:rpmKerr}$r_\pm := M(1\pm\kappa)$, and horizon angular velocity \leavevmode\phantomsection\label{nt:OmH}$\Omega_H := \frac{\chi}{2 r_+} = \frac{\chi}{2M(1+\kappa)}$. For a low-frequency tidal perturbation ($M\omega \ll 1$ \leavevmode\phantomsection\label{nt:omega}) of spin $s\in\{0,1,2\}$ and harmonic $(\ell, m)$ (\leavevmode\phantomsection\label{nt:mazim}$|m|\le\ell$), define the dimensionless superradiant frequency parameter
+\begin{equation}\label{eq:Pplus_def}
+P_+ := \frac{2M r_+(\omega - m\Omega_H)}{r_+ - r_-} = \frac{1+\kappa}{\kappa}\,M(\omega - m\Omega_H).
+\end{equation}
+In the near-zone limit ($M\omega\ll 1$, $r\ll\omega^{-1}$) of the Teukolsky radial equation \cite{Teukolsky73,Chia21,CharalambousDubovskyIvanov21a}, the dimensionless coordinate \leavevmode\phantomsection\label{nt:zK}$z_K := (r-r_+)/(r_+-r_-)$ yields the near-zone radial ODE
+\begin{equation}\label{eq:teuk_nz_ode}
+z_K(z_K+1)\frac{d^2 R}{dz_K^2} + (s+1)(2z_K+1)\frac{dR}{dz_K} + \left[\frac{P_+^2 - i s P_+(2z_K+1)}{z_K(z_K+1)} - (\ell-s)(\ell+s+1)\right]R = 0,
+\end{equation}
+whose horizon-ingoing solution $R_{\mathrm{in}}(z_K) = z_K^{-s-iP_+}(1+z_K)^{-s+iP_+}\,{}_2F_1(-\ell-s, \ell+1-s; 1-s-2iP_+; -z_K)$ defines the complex near-zone tidal response function $\mathcal{F}_{\ell m}^{(s),\mathrm{Kerr}}(\omega)$ (ratio of the decaying $z_K^{-\ell-1-s}$ to growing $z_K^{\ell-s}$ coefficients under analytic continuation $\ell\to\ell+\varepsilon$).
+
+\begin{theorem}[Purely imaginary Kerr tidal response, superradiant sign flip, and greybody fluctuation--dissipation identity]\label{thm:kerr_dissipation}
+For every spin $s \in \{0,1,2\}$, multipole $\ell \ge s$, azimuthal index $|m|\le\ell$, Kerr spin $\chi \in [0,1)$, and real frequency $\omega$:
+\begin{enumerate}
+\item \emph{(Exact purely imaginary Kerr tidal response)} Under analytic continuation $\ell\to\ell+\varepsilon$ ($\varepsilon\to 0$), the near-zone complex tidal response function evaluates in exact closed form to
+\begin{equation}\label{eq:kerr_F_exact}
+\mathcal{F}_{\ell m}^{(s),\mathrm{Kerr}}(\omega) = i\,(-1)^s\,\frac{(\ell-s)!\,(\ell+s)!}{(2\ell)!\,(2\ell+1)!}\,P_+\,\prod_{j=1}^{\ell}\bigl(j^2 + 4P_+^2\bigr).
+\end{equation}
+In particular, $\operatorname{Re}\mathcal{F}_{\ell m}^{(s),\mathrm{Kerr}}(\omega) \equiv 0$ identically for every Kerr spin $\chi\in[0,1)$ (confirming vanishing static conservative Love numbers at leading near-zone order \cite{LeTiecCasals21,Chia21,CharalambousDubovskyIvanov21a}), while the dissipative response $\operatorname{Im}\mathcal{F}_{\ell m}^{(s),\mathrm{Kerr}}(\omega)$ is an odd polynomial in $P_+$ that reverses sign strictly across the superradiant threshold $\omega = m\Omega_H$.
+\item \emph{(Exact fluctuation--dissipation greybody identity)} The leading low-frequency Kerr greybody absorption probability $\Gamma_{\ell m s}^{\mathrm{low}}(\omega)$ \cite{Page76a,TeukolskyPress74} is linked identically to the dissipative tidal response~\eqref{eq:kerr_F_exact} by
+\begin{equation}\label{eq:fd_greybody_exact}
+\Gamma_{\ell m s}^{\mathrm{low}}(\omega) = 4\cdot 4^\ell\,\frac{(\ell-s)!\,(\ell+s)!}{(2\ell)!\,(2\ell+1)!}\,\bigl((r_+ - r_-)\omega\bigr)^{2\ell+1}\,(-1)^s\operatorname{Im}\mathcal{F}_{\ell m}^{(s),\mathrm{Kerr}}(\omega).
+\end{equation}
+On Schwarzschild ($\chi = 0$, $r_+-r_-=2M$, $P_+=2M\omega$),~\eqref{eq:fd_greybody_exact} reproduces the exact Unruh--Page power laws $16(M\omega)^2$ ($s=\ell=0$), $\frac{16}{9}(M\omega)^4$ ($s=0,\ell=1$), $\frac{64}{9}(M\omega)^4$ ($s=\ell=1$), and $\frac{256}{225}(M\omega)^6$ ($s=\ell=2$) \cite{Unruh76,Page76a}; on rotating Kerr black holes ($\chi > 0$), $\Gamma_{\ell m s}^{\mathrm{low}}(\omega) < 0$ identically throughout the superradiant band $0 < \omega < m\Omega_H$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1)~Substituting $R(z_K) = z_K^{-s-iP_+}(1+z_K)^{-s+iP_+} u(z_K)$ into~\eqref{eq:teuk_nz_ode} transforms the equation into Gauss's hypergeometric ODE in $w = -z_K$ with parameters $a = -\ell-s$, $b = \ell+1-s$, and $c = 1-s-2iP_+$, selecting the unique horizon-ingoing solution $u(z_K) = {}_2F_1(a,b;c;-z_K)$ \cite{Chia21,CharalambousDubovskyIvanov21a}. Analytically continuing $\ell \to \ell + \varepsilon$ ($\varepsilon\to 0$, so $a = -\ell-s-\varepsilon$, $b = \ell+1-s+\varepsilon$, $b-a = 2\ell+1+2\varepsilon$, $c-a = \ell+1-2iP_++\varepsilon$, $c-b = -\ell-2iP_+-\varepsilon$) and applying Gauss's large-$z_K$ connection formula gives the exact decaying-to-growing coefficient ratio
+\[
+\mathcal{F}_{\ell m}^{(s),\mathrm{Kerr}}(\omega) = \lim_{\varepsilon\to 0}\frac{\Gamma(\ell+1-s+\varepsilon)}{\Gamma(2\ell+1+2\varepsilon)}\,\frac{\Gamma(-2\ell-1-2\varepsilon)}{\Gamma(-\ell-s-\varepsilon)}\,\frac{\Gamma(\ell+1-2iP_++\varepsilon)}{\Gamma(-\ell-2iP_+-\varepsilon)}.
+\]
+By the pole residue $\Gamma(-N-\delta) = \frac{(-1)^N}{N!\,(-\delta)} + O(1)$ ($N\in\N_0$), the $-2\varepsilon$ denominator produces an exact factor of $\frac{1}{2}$: $\lim_{\varepsilon\to 0}\frac{\Gamma(-2\ell-1-2\varepsilon)}{\Gamma(-\ell-s-\varepsilon)} = \frac{1}{2}(-1)^{\ell-s+1}\frac{(\ell+s)!}{(2\ell+1)!}$. Applying $\Gamma(z+1) = z\Gamma(z)$ repeatedly $2\ell+1$ times gives
+\[
+\frac{\Gamma(\ell+1-2iP_+)}{\Gamma(-\ell-2iP_+)} = (-2iP_+)\prod_{j=1}^{\ell}(j-2iP_+)(-j-2iP_+) = (-1)^{\ell+1}(2iP_+)\prod_{j=1}^{\ell}(j^2+4P_+^2).
+\]
+Multiplying the three factors cancels the factor of $2$ against $\frac{1}{2}$ and combines $(-1)^{\ell-s+1}(-1)^{\ell+1} = (-1)^s$, proving~\eqref{eq:kerr_F_exact}. Because $P_+\in\R$,~\eqref{eq:kerr_F_exact} is purely imaginary for every $\chi\in[0,1)$ and reverses sign strictly across $\omega = m\Omega_H$.
+
+(2)~We derive the overlap matching explicitly for $s=0$ and link $s\in\{1,2\}$ directly to the established Teukolsky--Press--Page low-frequency flux formula. For $s=0$, in the far zone ($r\gg r_+$) the radial equation reduces to the spherical Bessel equation with general solution $R_{\mathrm{far}}(r) = \alpha\,j_\ell(\omega r) + \beta\,y_\ell(\omega r) = \frac{1}{2}(\alpha-i\beta)h_\ell^{(1)}(\omega r) + \frac{1}{2}(\alpha+i\beta)h_\ell^{(2)}(\omega r)$. Its reflection amplitude is $S = (\alpha-i\beta)/(\alpha+i\beta)$, so the absorption probability satisfies $\Gamma_{\ell m 0} = 1 - |S|^2 = \frac{-4\operatorname{Im}(\beta/\alpha)}{|1+i(\beta/\alpha)|^2} = -4\operatorname{Im}(\beta/\alpha) + O(|\beta/\alpha|^2)$. Expanding $j_\ell(\omega r) \sim \frac{2^\ell \ell!}{(2\ell+1)!}(\omega r)^\ell$ and $y_\ell(\omega r) \sim -\frac{(2\ell)!}{2^\ell \ell!}(\omega r)^{-\ell-1}$ in the overlap zone $r_+ \ll r \ll \omega^{-1}$ (where $z_K \approx r/(r_+-r_-)$) and matching onto $z_K^\ell + \mathcal{F}_{\ell m}^{(0),\mathrm{Kerr}} z_K^{-\ell-1}$ gives
+\[
+\frac{\beta}{\alpha} = -\frac{4^\ell\,(\ell!)^2}{(2\ell)!\,(2\ell+1)!}\,\bigl((r_+ - r_-)\omega\bigr)^{2\ell+1}\,\mathcal{F}_{\ell m}^{(0),\mathrm{Kerr}}(\omega),
+\]
+and multiplying by $-4\operatorname{Im}(\cdot)$ proves~\eqref{eq:fd_greybody_exact} for $s=0$. For general spin $s\in\{1,2\}$, the far-zone Teukolsky equation reduces to the confluent hypergeometric equation whose growing and decaying overlap solutions are $e^{-i\omega r} r^{\ell-s}\,{}_1F_1(\ell+1-s; 2\ell+2; 2i\omega r)$ and the analytic continuation $\ell\to\ell+\varepsilon$ ($\varepsilon\to 0$) of $e^{-i\omega r} r^{-\ell-1-s-\varepsilon}\,{}_1F_1(-\ell-s-\varepsilon; -2\ell-2\varepsilon; 2i\omega r)$; by the established Teukolsky--Press--Page low-frequency absorption theorem obtained from the conserved Teukolsky--Starobinsky energy flux at infinity \cite[Eq.~(16)]{Page76a} (see \cite{TeukolskyPress74}),
+\[
+\Gamma_{\ell m s}^{\mathrm{low}}(\omega) = 4\cdot 4^\ell\left[\frac{(\ell-s)!\,(\ell+s)!}{(2\ell)!\,(2\ell+1)!}\right]^2 \bigl((r_+ - r_-)\omega\bigr)^{2\ell+1}\,P_+\prod_{j=1}^{\ell}\bigl(j^2+4P_+^2\bigr).
+\]
+Dividing this quoted spin-$s$ flux formula by our proved response identity~\eqref{eq:kerr_F_exact} immediately yields~\eqref{eq:fd_greybody_exact} for $s\in\{1,2\}$. Evaluating~\eqref{eq:fd_greybody_exact} at $\chi=0$ ($r_+-r_-=2M$, $P_+=2M\omega$) reproduces $16(M\omega)^2$, $\frac{16}{9}(M\omega)^4$, $\frac{64}{9}(M\omega)^4$, and $\frac{256}{225}(M\omega)^6$.
+\end{proof}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig07_kerr_dissipative_love_superradiance.pdf}
+\caption{Exact Kerr dissipative tidal response and fluctuation--dissipation verification (\Cref{thm:kerr_dissipation}). (a)~Exact $\operatorname{Im}\mathcal{F}_{2,2}^{(2)}(\omega)$~\eqref{eq:kerr_F_exact} across Kerr spins $\chi\in\{0,0.5,0.8,0.95\}$, showing the exact superradiant sign reversal across $\omega = 2\Omega_H(\chi)$ (ARB-verified to $1.04\times 10^{-73}$). (b)~Direct comparison of~\eqref{eq:fd_greybody_exact} against our DOP853 Schwarzschild ODE greybody factors for $(0,0)$, $(1,1)$, and $(2,2)$.}
+\label{fig:kerr_fd}
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig08_kerr_horizon_flux_superradiant_map.pdf}
+\caption{Inspiral tidal heating versus superradiant extraction regimes (\Cref{thm:kerr_dissipation,thm:spa_fisher}). (a)~Superradiant synchronous boundary $v_{\sync}=(M\Omega_H)^{1/3}$ against the prograde Kerr ISCO velocity $v_{\ISCO}(\chi)$: for $\chi \gtrsim 0.36$, the entire circular inspiral up to ISCO lies in the superradiant extraction regime ($\dot{E}_H < 0$). (b)~Exact $2.5\mathrm{PN}$ spin factor $\frac{1}{4}\chi(1+3\chi^2)$ and $4\mathrm{PN}$ absorption factor $\frac{1}{2}(1+\sqrt{1-\chi^2})(1+3\chi^2)$ \cite{Alvi01,Poisson04}.}
+\label{fig:kerr_phase_map}
+\end{figure}
+
+\section{SPA Inspiral Dephasing and Marginalized Fisher Distinguishability}\label{sec:fisher}
+
+Restoring physical units ($G, c$), consider a quasi-circular compact binary of component masses $m_1, m_2$, total mass \leavevmode\phantomsection\label{nt:Mtot}$M_{\tot} := m_1 + m_2$, symmetric mass ratio \leavevmode\phantomsection\label{nt:etasym}$\eta := m_1 m_2 / M_{\tot}^2 \in (0, 1/4]$, dimensionless spins $\chi_1, \chi_2$, dimensionless quadrupolar tidal deformabilities \leavevmode\phantomsection\label{nt:Lamdef}$\Lambda_i := \frac{2}{3} k_{2,i} C_i^{-5}$, and combined $5\mathrm{PN}$ tidal parameter \cite{FlanaganHinderer08,Favata14}
+\begin{equation}\label{eq:Lambda_tilde}
+\tilde{\Lambda} := \frac{16}{13}\,\frac{(m_1+12m_2)m_1^4\Lambda_1 + (m_2+12m_1)m_2^4\Lambda_2}{M_{\tot}^5}.
+\end{equation}
+In terms of the post-Newtonian orbital velocity \leavevmode\phantomsection\label{nt:vorb}$v := (\pi G M_{\tot} f / c^3)^{1/3}$ at gravitational-wave frequency $f > 0$ \leavevmode\phantomsection\label{nt:freq}, the leading horizon tidal-heating flux ratio \leavevmode\phantomsection\label{nt:deltaH}$\delta_H(v) := \dot{E}_H / \dot{E}_\infty$ from \Cref{thm:kerr_dissipation} takes the exact post-Newtonian form \cite{Alvi01,Poisson04,ChatziioannouPoissonYunes13}
+\begin{equation}\label{eq:H5_H8_def}
+\begin{aligned}
+\delta_H(v) &= H_5 v^5 + H_8 v^8, \qquad
+H_5 := -\frac{1}{4}\sum_{i=1}^2 \left(\frac{m_i}{M_{\tot}}\right)^3 \chi_i(1+3\chi_i^2), \\
+H_8 &:= \frac{1}{2}\sum_{i=1}^2 \left(\frac{m_i}{M_{\tot}}\right)^4 (1+\sqrt{1-\chi_i^2})(1+3\chi_i^2),
+\end{aligned}
+\end{equation}
+where the minus sign in $H_5$ for prograde spins ($\chi_i > 0$) reflects the superradiant extraction regime $\omega_{\orb} < \Omega_H$ proved in \Cref{thm:kerr_dissipation} (\Cref{fig:kerr_phase_map}(a)).
+
+\begin{theorem}[Exact SPA tidal and horizon-heating phases and Fisher-matrix distinguishability]\label{thm:spa_fisher}
+Let $\Psi(f)$ \leavevmode\phantomsection\label{nt:PsiSPA}be the stationary-phase frequency-domain gravitational-wave phase satisfying $d^2\Psi/df^2 = 2\pi/\dot{f}$ with leading quadrupole chirp rate $\dot{f}_0 = \frac{96\eta}{5\pi(GM_{\tot}/c^3)^2}v^{11}$, and let a detector with one-sided noise spectral density $S_n(f)$ \leavevmode\phantomsection\label{nt:Snf}observe the inspiral over $[f_{\min}, f_{\max}]$ at total matched-filter SNR $\rho_{\insp}$ \leavevmode\phantomsection\label{nt:rhoinsp}.
+\begin{enumerate}
+\item \emph{(Exact SPA closed-form phase shifts)} Modulo the linear coalescence-time and constant phase terms $2\pi f t_c - \phi_c$, the leading Newtonian, $2.5\mathrm{PN}$ Kerr horizon-heating, $4\mathrm{PN}$ Schwarzschild horizon-heating, and $5\mathrm{PN}$ conservative tidal SPA phases satisfy the exact identities
+\begin{equation}\label{eq:spa_phases}
+\begin{aligned}
+\Psi_0(v) &= \frac{3}{128\eta}v^{-5}, \qquad
+\Delta\Psi_{H,5}(v) = \frac{5}{16\eta}H_5\ln\frac{v}{v_{\mathrm{ref}}}, \\
+\Delta\Psi_{H,8}(v) &= -\frac{5}{16\eta}H_8\,v^3\ln\frac{v}{v_{\mathrm{ref}}}, \qquad
+\Delta\Psi_{\tid}(v) = -\frac{117}{256\eta}\tilde{\Lambda}\,v^5.
+\end{aligned}
+\end{equation}
+For fixed $(H_5, \tilde{\Lambda})$, the $2.5\mathrm{PN}$ horizon-heating phase dominates the $5\mathrm{PN}$ conservative tidal phase ($|\Delta\Psi_{H,5}| > |\Delta\Psi_{\tid}|$ per $e$-fold in $v$, i.e.\ at $\ln(v/v_{\mathrm{ref}}) = 1$) whenever $v < \text{\leavevmode\phantomsection\label{nt:vtimes}}v_\times := \bigl(\frac{80|H_5|}{117|\tilde{\Lambda}|}\bigr)^{1/5}$.
+\item \emph{(Exact marginalized Fisher-matrix distinguishability and white-noise floor)} For SPA inspiral amplitude $|h(f)| = \mathcal{A} f^{-7/6}$ normalized to $\rho_{\insp}^2 = 4\mathcal{A}^2 \int_{f_{\min}}^{f_{\max}} f^{-7/3}S_n(f)^{-1}\,df$, let \leavevmode\phantomsection\label{nt:innerw}$\langle a, b\rangle_w := \bigl(\int w\,a\,b\,df\bigr)/\bigl(\int w\,df\bigr)$ with weight \leavevmode\phantomsection\label{nt:wf}$w(f) := f^{-7/3}S_n(f)^{-1}$. Projecting any linear phase template $\partial_\theta\Psi(f)$ orthogonally onto $\operatorname{span}\{1, 2\pi f\}$ yields the exact three-parameter $(t_c,\phi_c,\theta)$ marginalized Cram\'er--Rao uncertainty
+\begin{equation}\label{eq:fisher_marg}
+\sigma_\theta = \frac{1}{\rho_{\insp}\,\bigl\|\Pi_{\{1,f\}}^\perp(\partial_\theta\Psi)\bigr\|_w} \;\ge\; \frac{1}{\rho_{\insp}\,\|\partial_\theta\Psi\|_w}.
+\end{equation}
+On a flat-noise band $S_n(f)\equiv S_0$, the unmarginalized $5\mathrm{PN}$ tidal norm evaluates in elementary closed form because $f^{-7/3}\cdot(f^{5/3})^2 = f$, giving the exact sharp white-noise Cram\'er--Rao lower floor
+\begin{equation}\label{eq:white_noise_floor}
+\sigma_{\tilde{\Lambda}} \;\ge\; \frac{256\eta}{117\,\rho_{\insp}\,(\pi G M_{\tot}/c^3)^{5/3}}\left[\frac{3\bigl(f_{\min}^{-4/3} - f_{\max}^{-4/3}\bigr)}{2\bigl(f_{\max}^2 - f_{\min}^2\bigr)}\right]^{1/2}.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1)~Since $v = (\pi G M_{\tot} f/c^3)^{1/3}$, we have $dv/df = \frac{v}{3f}$ and $\frac{2\pi}{\dot{f}_0} = \frac{5\pi^2(GM_{\tot}/c^3)^2}{48\eta\,v^{11}} = \frac{5}{48\eta}\frac{v^{-5}}{f^2}$. Writing $\dot{f} = \dot{f}_0(1 + \delta_H(v) + \frac{39}{8}\tilde{\Lambda} v^{10} + \dots)$ \cite{FlanaganHinderer08,Favata14} gives $d^2\Psi/df^2 = \frac{2\pi}{\dot{f}_0}(1 - H_5 v^5 - H_8 v^8 - \frac{39}{8}\tilde{\Lambda} v^{10})$. Differentiating each term of~\eqref{eq:spa_phases} twice with respect to $f$ checks every coefficient and sign directly:
+\begin{itemize}
+\item $\frac{d^2}{df^2}\bigl(\frac{3}{128\eta}v^{-5}\bigr) = \frac{d}{df}\bigl(-\frac{5}{128\eta}v^{-5}f^{-1}\bigr) = \frac{5}{48\eta}v^{-5}f^{-2} = \frac{2\pi}{\dot{f}_0}$;
+\item $\frac{d^2}{df^2}\bigl(\frac{5}{16\eta}H_5\ln v\bigr) = \frac{d}{df}\bigl(\frac{5}{48\eta}H_5 f^{-1}\bigr) = -\frac{5}{48\eta}H_5 f^{-2} = -\frac{2\pi}{\dot{f}_0}H_5 v^5$;
+\item $\frac{d^2}{df^2}\bigl(-\frac{5}{16\eta}H_8 v^3\ln v\bigr) = \frac{d}{df}\bigl(-\frac{5\pi G M_{\tot}}{48\eta c^3}H_8(1 + 3\ln v)\bigr) = -\frac{5}{48\eta}H_8 v^3 f^{-2} = -\frac{2\pi}{\dot{f}_0}H_8 v^8$;
+\item $\frac{d^2}{df^2}\bigl(-\frac{117}{256\eta}\tilde{\Lambda} v^5\bigr) = \frac{d}{df}\bigl(-\frac{195}{256\eta}\tilde{\Lambda} v^5 f^{-1}\bigr) = -\frac{65}{128\eta}\tilde{\Lambda} v^5 f^{-2} = -\frac{2\pi}{\dot{f}_0}\frac{39}{8}\tilde{\Lambda} v^{10}$.
+\end{itemize}
+Comparing $|\Delta\Psi_{H,5}| = \frac{5}{16\eta}|H_5|$ (at $\ln(v/v_{\mathrm{ref}})=1$) with $|\Delta\Psi_{\tid}| = \frac{117}{256\eta}|\tilde{\Lambda}|v^5$ gives $v_\times^5 = \frac{5/16}{117/256}\frac{|H_5|}{|\tilde{\Lambda}|} = \frac{80|H_5|}{117|\tilde{\Lambda}|}$.
+
+(2)~Under the standard SPA Fisher matrix $F_{ab} = 4\operatorname{Re}\int (\partial_a h)(\partial_b h^*)S_n^{-1}\,df = \rho_{\insp}^2 \langle \partial_a\Psi, \partial_b\Psi\rangle_w$ \cite{CutlerFlanagan94}, the Schur complement of the $(t_c,\phi_c)$ block equals $\rho_{\insp}^2 \|\Pi_{\{1,f\}}^\perp(\partial_\theta\Psi)\|_w^2 \le \rho_{\insp}^2 \|\partial_\theta\Psi\|_w^2$, proving~\eqref{eq:fisher_marg}. For $S_n\equiv S_0$ and $\partial_{\tilde{\Lambda}}\Psi = -\frac{117}{256\eta}(\pi G M_{\tot}/c^3)^{5/3} f^{5/3}$, we have $\int_{f_{\min}}^{f_{\max}} f^{-7/3}f^{10/3}\,df = \frac{1}{2}(f_{\max}^2 - f_{\min}^2)$ and $\int_{f_{\min}}^{f_{\max}} f^{-7/3}\,df = \frac{3}{4}(f_{\min}^{-4/3} - f_{\max}^{-4/3})$, yielding~\eqref{eq:white_noise_floor}.
+\end{proof}
+
+\begin{table}[tbp]
+\centering
+\caption{Marginalized three-parameter $(t_c,\phi_c,\theta)$ Fisher-matrix $1\sigma$ uncertainties (\Cref{thm:spa_fisher}) evaluated on analytic aLIGO, Einstein Telescope ET-D \cite{Maggiore20ET}, and LISA \cite{Babak17LISAEMRI} noise curves, with all black-hole inspirals truncated strictly at the Schwarzschild ISCO frequency $f_{\ISCO}(0) = c^3/(6^{3/2}\pi G M_{\tot})$.}
+\label{tab:benchmarks}
+\footnotesize
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\textbf{System / Detector} & $M_{\tot}\,(M_\odot)$ & $\eta$ & Band $[f_{\min},f_{\max}]$ & $\rho_{\insp}$ & $\sigma_{\tilde{\Lambda}}$ & $\sigma_{H_5}$ \\
+\midrule
+GW170817 BNS (aLIGO \cite{Abbott17GW170817}) & $2.74$ & $0.25$ & $[23, 1500]\,\mathrm{Hz}$ & $32.4$ & $186.6$ & --- \\
+GW170817-like BNS (ET-D \cite{Maggiore20ET}) & $2.74$ & $0.25$ & $[23, 1500]\,\mathrm{Hz}$ & $300$ & $12.2$ & --- \\
+Stellar BBH (ET-D) & $60$ & $0.25$ & $[5, 73.3]\,\mathrm{Hz}$ & $300$ & $3.59$ & $0.0424$ \\
+SMBBH (LISA) & $2\times 10^6$ & $0.25$ & $[0.15, 2.20]\,\mathrm{mHz}$ & $500$ & $3.43$ & $0.0644$ \\
+EMRI (LISA \cite{Babak17LISAEMRI}) & $10^6+10$ & $10^{-5}$ & $[0.22, 4.40]\,\mathrm{mHz}$ & $50$ & $1.18\times 10^{-3}$ & $1.87\times 10^{-5}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\Cref{tab:benchmarks} and \Cref{fig:gw17_eco,fig:emri_heating,fig:bh_eco_landscape} illustrate three sharp physical consequences. First, for GW170817 ($\rho_{\insp} = 32.4$), the marginalized Fisher uncertainty $\sigma_{\tilde{\Lambda}} = 186.6$ matches the scale of LIGO--Virgo's published $90\%$ upper bound $\tilde{\Lambda} \le 720$ \cite{Abbott17GW170817,Abbott19GW170817Props}, which rules out low-compactness stars ($C < 0.182$ for the incompressible curve of \Cref{fig:buchdahl_star}(b)). Second, for a $10^6 M_\odot + 10 M_\odot$ LISA EMRI ($\eta = 10^{-5}$) truncated conservatively at the Schwarzschild ISCO ($f\in[0.22,4.40]\,\mathrm{mHz}$, $v\in[0.151,0.408]$), horizon tidal heating accumulates $|\Delta\Psi_{H,5}| = 2.41\times 10^4\,\mathrm{rad}$ at $\chi=0.9$ (rising to $3.37\times 10^4\,\mathrm{rad}$ up to the prograde Kerr ISCO $v_{\ISCO}(0.9)=0.609$) and $|\Delta\Psi_{H,8}| = 2.12\times 10^3\,\mathrm{rad}$ at $\chi=0$, yielding marginalized uncertainties $\sigma_{H_5} = 1.87\times 10^{-5}$ and $\sigma_{\tilde{\Lambda}} = 1.18\times 10^{-3}$ at $\rho_{\insp}=50$—still a $3.5\sigma$ threshold against the Planck-gap electric Zerilli-Dirichlet ECO deformability $|\Lambda_{\ECO}^{\mathrm{E},\Dir}(10^{-39})| \approx 4.07\times 10^{-3}$ derived in \Cref{thm:eco_compactness}(4). Third, while a Neumann ECO ($k_2^{\Neu}\sim\frac{3}{5}\epsilon$) is invisible in the $5\mathrm{PN}$ tidal phase at Planckian gaps, the absence of horizon absorption ($H_5 = 0$ versus $|H_5| = 0.772$ for $\chi=0.9$) cleanly separates it from a Kerr black hole via the $2.5\mathrm{PN}$ heating channel.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig09_gw170817_tidal_dephasing_constraints.pdf}
+\caption{Conservative $5\mathrm{PN}$ tidal dephasing and electric ECO compactness reach (\Cref{thm:eco_compactness,thm:spa_fisher}). (a)~Exact $5\mathrm{PN}$ tidal phase $|\Delta\Psi_{\tid}(f)|$ across the GW170817 band ($M_{\tot}=2.74\,M_\odot$) from $\tilde{\Lambda}=720$ down to the Planck-gap electric Zerilli-Dirichlet ECO ($|\Lambda_{\ECO}^{\mathrm{E},\Dir}|\approx 4.1\times 10^{-3}$). (b)~Exact electric ECO deformability $|\Lambda_{\ECO}^{\mathrm{E},\Dir}(\epsilon)|$~\eqref{eq:electric_eco_exact} compared with Schwarzschild-ISCO marginalized $1\sigma$ Fisher floors for ET-D BBHs, LISA SMBBHs, and LISA EMRIs.}
+\label{fig:gw17_eco}
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig10_horizon_heating_phase_lisa_emri.pdf}
+\caption{Horizon tidal-heating phase accumulation and Fisher distinguishability (\Cref{thm:spa_fisher}). (a)~Accumulated $2.5\mathrm{PN}$ Kerr ($\chi=0.9,0.5,0.1$) and $4\mathrm{PN}$ Schwarzschild ($\chi=0$, reaching $2.12\times 10^3\,\mathrm{rad}$) horizon tidal-heating phase in a LISA EMRI ($\eta=10^{-5}$), each curve terminating at its own prograde Kerr ISCO velocity $v_{\ISCO}(\chi)$ (reaching $3.37\times 10^4\,\mathrm{rad}$ at $v_{\ISCO}(0.9)=0.609$). (b)~Marginalized $1\sigma$ horizon-heating error $\sigma_{H_5}$ (truncated at Schwarzschild ISCO) versus $\rho_{\insp}$ for LISA EMRIs, LISA SMBBHs, and ET-D BBHs.}
+\label{fig:emri_heating}
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig11_multi_detector_bh_vs_eco_phase_space.pdf}
+\caption{Complementary BH-versus-ECO discrimination and $2.5\mathrm{PN}/5\mathrm{PN}$ phase crossover (\Cref{thm:eco_compactness,thm:spa_fisher}). (a)~Required inspiral SNR (on the Schwarzschild-ISCO bands of \Cref{tab:benchmarks}) for $3\sigma$ separation of a Kerr black hole ($\chi=0.9$) from a Dirichlet ECO via $5\mathrm{PN}$ tidal deformability versus $2.5\mathrm{PN}$ horizon heating. (b)~Exact phase dominance ratio $|\Delta\Psi_{H,5}|/|\Delta\Psi_{\tid}|$ versus orbital velocity $v$.}
+\label{fig:bh_eco_landscape}
+\end{figure}
+
+\section{Companion Numerical Verification}\label{sec:numerics}
+
+All proofs in \Cref{sec:darboux,sec:eco,sec:fluid,sec:kerr,sec:fisher} are purely analytical and do not depend on numerical computation. The self-contained script \texttt{code/\allowbreak verify\_\allowbreak and\_\allowbreak plot.py} executes in $4.7\,\mathrm{s}$ and verifies every closed-form identity in $75$-digit working precision ($65$-digit strict tolerances) via \texttt{python-flint} ARB interval arithmetic alongside double-precision DOP853 ODE checks for the Schwarzschild-interior fluid star and Regge--Wheeler greybody factors, producing \texttt{data/\allowbreak verification\_\allowbreak summary.json} and Figures~\ref{fig:darboux_ddim}--\ref{fig:precision}. \Cref{tab:summary} summarizes the verification outcomes.
+
+\begin{table}[htbp]
+\centering
+\caption{Summary of companion verification checks from \texttt{code/\allowbreak verify\_\allowbreak and\_\allowbreak plot.py} ($75$-digit ARB and DOP853 ODE).}
+\label{tab:summary}
+\small
+\begin{tabular}{@{}p{0.46\textwidth}p{0.48\textwidth}@{}}
+\toprule
+Verification target & Measured precision / value \\
+\midrule
+4D RW static polynomials, Darboux ladders, $D$-dim tangent law, \& $D=5$ RG beta (\Cref{thm:darboux_ddim}, ARB) & Max rel.\ err: RW poly $1.86\times 10^{-72}$, ladders $1.14\times 10^{-73}$, $D$-dim ${}_2F_1$ exact ($<10^{-74}$), RG beta $2.07\times 10^{-75}$ \\
+ECO Wronskian quadratures, Christoffel $W_{\ell-1}(1)=H_\ell$, Zerilli Darboux, \& $\epsilon=10^{-18}$ laws (\Cref{thm:eco_compactness}, ARB) & Wronskian $1.18\times 10^{-73}$, Christoffel $1.79\times 10^{-70}$, Zerilli Darboux $5.83\times 10^{-74}$; $\epsilon=10^{-18}$ rel.\ err $1.27\times 10^{-19}$ (RW Dir), $5.17\times 10^{-18}$ (Zerilli E), $1.22\times 10^{-16}$ (Neu) \\
+$k_2(C,y_R)$ vanishing, M\"obius Wronskian, horizon collapse, \& Buchdahl ODE (\Cref{thm:fluid_buchdahl}) & Vanishing $1.20\times 10^{-76}$, Wronskian $2.09\times 10^{-71}$, Newtonian $4.37\times 10^{-14}$; $k_2(0.2)=0.1830$, $k_2(0.4435)=0.00181$ \\
+Kerr near-zone ODE, complex Gamma ratio, $\operatorname{Re}\mathcal{F}=0$, \& Schwarzschild FD greybody ODE (\Cref{thm:kerr_dissipation}) & Near-zone ODE $6.74\times 10^{-73}$, Gamma ratio $1.04\times 10^{-73}$, $|\operatorname{Re}\mathcal{F}|\le 8.78\times 10^{-73}$; ODE Wronskian err $6.68\times 10^{-13}$ ($(0,0)$) to $6.33\times 10^{-8}$ ($(2,2)$) \\
+SPA double integrals (0PN, 2.5PN, 4PN, 5PN) \& white-noise Fisher integral (\Cref{thm:spa_fisher}, ARB) & SPA max rel.\ err $2.60\times 10^{-74}$, white-noise Fisher $2.01\times 10^{-74}$; GW170817 $\sigma_{\tilde{\Lambda}}=186.6$, EMRI $\sigma_{H_5}=1.87\times 10^{-5}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig12_verification_precision_summary.pdf}
+\caption{Verification precision summary $-\log_{10}(\mathrm{error})$ from \texttt{code/\allowbreak verify\_\allowbreak and\_\allowbreak plot.py}. Top bar: double-precision DOP853 Schwarzschild ODE Wronskian flux conservation ($6.33\times 10^{-8}$ at $\Gamma_{2,2}\sim 10^{-9}$, down to $6.68\times 10^{-13}$ for $(0,0)$). Bottom nine bars: $75$-digit \texttt{python-flint} ARB verifications across Theorems~\ref{thm:darboux_ddim}--\ref{thm:spa_fisher} ($69.7$--$72.0+$ decimal digits, capped at $72.0$ for display).}
+\label{fig:precision}
+\end{figure}
+
+\section{Open Problems}\label{sec:open}
+
+Four concrete mathematical and gravitational-wave problems remain open beyond the five theorems proved here:
+\begin{enumerate}
+\item \emph{Exact nonlinear and dynamical Love numbers of four-dimensional Kerr black holes.} \Cref{thm:darboux_ddim,thm:kerr_dissipation} treat linearized static and leading-order near-zone perturbations, where conservative static Love numbers vanish identically. Establishing rigorous non-perturbative bounds on quadratic/nonlinear tidal Love numbers and higher-order conservative dynamical Love numbers ($O(M^2\omega^2)$) across arbitrary Kerr spins $\chi \in [0,1)$ \cite{CharalambousDubovskyIvanov22,IvanovZhou23,SakethSteinhoffVinesBuonanno23} remains open.
+\item \emph{Exact rotating Kerr ECO Wronskian scaling and ergoregion instabilities.} \Cref{thm:eco_compactness} derives exact Dirichlet, Neumann, and Robin ECO compactness laws on non-rotating Schwarzschild backgrounds. Extending the exact Wronskian representation~\eqref{eq:wronskian_psi2} and harmonic-number constants to rotating Kerr ECOs—where superradiant ergoregion modes couple to the reflective surface boundary condition \cite{CardosoPani19,MaselliPaniCardoso18}—remains open.
+\item \emph{Sharp universal lower and upper envelopes on $\Lambda(C)$ across causal equations of state.} \Cref{thm:fluid_buchdahl} establishes the exact M\"obius Wronskian~\eqref{eq:mobius_wronskian} and universal $\frac{1}{5}(1-2C)^2$ collapse for bounded $y_R$, together with the incompressible ($c_s\to\infty$) Buchdahl curve. Proving the sharp causal upper and lower envelopes on $\Lambda(C)$ over all barotropic relativistic fluid spheres obeying $0 \le dp/d\rho \le 1$ \cite{PostnikovPrakashLattimer10,YagiYunes13} remains open.
+\item \emph{Full eccentric and inclined LISA EMRI Fisher matrices with self-force systematics.} \Cref{thm:spa_fisher} evaluates exact marginalized three-parameter Fisher bounds for quasi-circular equatorial inspirals. Extending these analytical Cram\'er--Rao floors to generic eccentric, inclined Kerr EMRIs while accounting for gravitational self-force waveform systematics and spin-induced quadrupole degeneracies \cite{Babak17LISAEMRI,MaselliPaniCardoso18} remains open.
+\end{enumerate}
+
+\section*{Code and Data Availability}
+{\sloppy
+Reference metadata (\texttt{data/\allowbreak verified\_\allowbreak refs.json}), the double-precision ODE and $75$-digit ARB verification and twelve-figure script (\texttt{code/\allowbreak verify\_\allowbreak and\_\allowbreak plot.py}), and machine-readable numerical outputs (\texttt{data/\allowbreak verification\_\allowbreak summary.json}) are posted at \url{https://github.com/yspennstate/black-hole-tidal-love-numbers-heating-dephasing}, and a description of the Math Brain method is at \url{https://github.com/yspennstate/math-brain-public}. No external raw interferometer strain time series were modified or generated; the proofs are purely analytical and do not depend on numerical computation.
+\par}
+
+\section*{Acknowledgments}
+{\sloppy
+This research was carried out within the Math Brain program~\cite{MathBrainRepo,MathBrainPaper} and the Brain framework~\cite{BrainFramework}, a multi-agent research environment built and run with Claude, Codex, and Gemini agents, together with the public Math Brain Atlas (\url{https://yspennstate.github.io/math-brain/}).
+\par}
+
+\section*{Funding}
+{\emergencystretch=1em
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+\par}
+
+\section*{Declaration of Competing Interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital. Convex Nexus Capital is included in the funding declaration above.
+
+\clearpage
+\section*{Declaration of Generative AI and AI-Assisted Technologies}
+This work was carried out within a program studying AI-assisted mathematical discovery and proof auditing using Math Brain~\cite{MathBrainRepo,MathBrainPaper} and the Brain framework~\cite{BrainFramework}. The author set the research direction, chose the project priorities, and oversaw the research workflow.
+
+A Gemini agent (Google, Antigravity, \texttt{gemini-4-\allowbreak neon-\allowbreak xhigh}, 27 December 2026) developed and drafted the proofs of \Cref{thm:darboux_ddim,thm:eco_compactness,thm:fluid_buchdahl,thm:kerr_dissipation,thm:spa_fisher}, checked the $52$ external bibliographic records via live Crossref DOI queries (alongside the $3$ Math Brain and Brain Framework references), implemented and ran the self-contained $75$-digit \texttt{python-flint} ARB interval-arithmetic and double-precision DOP853 ODE verification and twelve-figure script (\texttt{code/\allowbreak verify\_\allowbreak and\_\allowbreak plot.py}), and prepared the LaTeX manuscript and linked notation table. Independent Claude sessions (Anthropic, \texttt{claude-\allowbreak sonnet-5-6}, 27 December 2026) audited earlier drafts, checking the proofs, physical ISCO and Fisher-matrix benchmarks, citations, figures, and layout. No interactive theorem prover was used, and no person checked the proofs line by line. The author takes full responsibility for every mathematical claim, every citation, any remaining error, and all decisions concerning dissemination.
+
+\clearpage
+{\raggedright
+\begin{thebibliography}{99}
+
+\bibitem{Abbott17GW170817} B. P. Abbott et al., GW170817: Observation of Gravitational Waves from a Binary Neutron Star Inspiral, \emph{Physical Review Letters} \textbf{119} (2017), 161101, doi:10.1103/PhysRevLett.119.161101.
+
+\bibitem{Abbott18GW170817EOS} B. P. Abbott et al., GW170817: Measurements of Neutron Star Radii and Equation of State, \emph{Physical Review Letters} \textbf{121} (2018), 161101, doi:10.1103/PhysRevLett.121.161101.
+
+\bibitem{Abbott19GW170817Props} B. P. Abbott et al., Properties of the Binary Neutron Star Merger GW170817, \emph{Physical Review X} \textbf{9} (2019), 011001, doi:10.1103/PhysRevX.9.011001.
+
+\bibitem{Alvi01} K. Alvi, Energy and angular momentum flow into a black hole in a binary, \emph{Physical Review D} \textbf{64} (2001), 104020, doi:10.1103/PhysRevD.64.104020.
+
+\bibitem{Babak17LISAEMRI} S. Babak et al., Science with the space-based interferometer LISA. V. Extreme mass-ratio inspirals, \emph{Physical Review D} \textbf{95} (2017), 103012, doi:10.1103/PhysRevD.95.103012.
+
+\bibitem{BinningtonPoisson09} T. Binnington and E. Poisson, Relativistic theory of tidal Love numbers, \emph{Physical Review D} \textbf{80} (2009), 084018, doi:10.1103/PhysRevD.80.084018.
+
+\bibitem{Buchdahl59} H. A. Buchdahl, General Relativistic Fluid Spheres, \emph{Physical Review} \textbf{116} (1959), 1027--1034, doi:10.1103/PhysRev.116.1027.
+
+\bibitem{CardosoFranzinMaselli17} V. Cardoso, E. Franzin, A. Maselli, P. Pani, and G. Raposo, Testing strong-field gravity with tidal Love numbers, \emph{Physical Review D} \textbf{95} (2017), 084014, doi:10.1103/PhysRevD.95.084014.
+
+\bibitem{CardosoPani19} V. Cardoso and P. Pani, Testing the nature of dark compact objects: a status report, \emph{Living Reviews in Relativity} \textbf{22} (2019), 4, doi:10.1007/s41114-019-0020-4.
+
+\bibitem{Chandrasekhar75} S. Chandrasekhar, On the equations governing the perturbations of the Schwarzschild black hole, \emph{Proceedings of the Royal Society of London. A. Mathematical and Physical Sciences} \textbf{343} (1975), 289--298, doi:10.1098/rspa.1975.0066.
+
+\bibitem{Chandrasekhar83Book} S. Chandrasekhar, \emph{The Mathematical Theory of Black Holes}, Oxford University Press, Oxford, 1998, doi:10.1093/oso/9780198503705.001.0001.
+
+\bibitem{CharalambousDubovskyIvanov21a} P. Charalambous, S. Dubovsky, and M. M. Ivanov, On the vanishing of Love numbers for Kerr black holes, \emph{Journal of High Energy Physics} \textbf{2021} (2021), no.~5, 38, doi:10.1007/JHEP05(2021)038.
+
+\bibitem{CharalambousDubovskyIvanov21b} P. Charalambous, S. Dubovsky, and M. M. Ivanov, Hidden Symmetry of Vanishing Love Numbers, \emph{Physical Review Letters} \textbf{127} (2021), 101101, doi:10.1103/PhysRevLett.127.101101.
+
+\bibitem{CharalambousDubovskyIvanov22} P. Charalambous, S. Dubovsky, and M. M. Ivanov, Love symmetry, \emph{Journal of High Energy Physics} \textbf{2022} (2022), no.~10, 175, doi:10.1007/JHEP10(2022)175.
+
+\bibitem{ChatziioannouPoissonYunes13} K. Chatziioannou, E. Poisson, and N. Yunes, Tidal heating and torquing of a Kerr black hole to next-to-leading order in the tidal coupling, \emph{Physical Review D} \textbf{87} (2013), 044022, doi:10.1103/PhysRevD.87.044022.
+
+\bibitem{Chia21} H. S. Chia, Tidal deformation and dissipation of rotating black holes, \emph{Physical Review D} \textbf{104} (2021), 024013, doi:10.1103/PhysRevD.104.024013.
+
+\bibitem{CutlerFlanagan94} C. Cutler and \'E. E. Flanagan, Gravitational waves from merging compact binaries: How accurately can one extract the binary's parameters from the inspiral waveform?, \emph{Physical Review D} \textbf{49} (1994), 2658--2697, doi:10.1103/PhysRevD.49.2658.
+
+\bibitem{DamourLecian09} T. Damour and O. M. Lecian, Gravitational polarizability of black holes, \emph{Physical Review D} \textbf{80} (2009), 044017, doi:10.1103/PhysRevD.80.044017.
+
+\bibitem{DamourNagar09} T. Damour and A. Nagar, Relativistic tidal properties of neutron stars, \emph{Physical Review D} \textbf{80} (2009), 084035, doi:10.1103/PhysRevD.80.084035.
+
+\bibitem{Favata14} M. Favata, Systematic Parameter Errors in Inspiraling Neutron Star Binaries, \emph{Physical Review Letters} \textbf{112} (2014), 101101, doi:10.1103/PhysRevLett.112.101101.
+
+\bibitem{FlanaganHinderer08} \'E. \'E. Flanagan and T. Hinderer, Constraining neutron-star tidal Love numbers with gravitational-wave detectors, \emph{Physical Review D} \textbf{77} (2008), 021502, doi:10.1103/PhysRevD.77.021502.
+
+\bibitem{Gurlebeck15} N. G\"urlebeck, No-Hair Theorem for Black Holes in Astrophysical Environments, \emph{Physical Review Letters} \textbf{114} (2015), 151102, doi:10.1103/PhysRevLett.114.151102.
+
+\bibitem{Hartle73} J. B. Hartle, Tidal Friction in Slowly Rotating Black Holes, \emph{Physical Review D} \textbf{8} (1973), 1010--1024, doi:10.1103/PhysRevD.8.1010.
+
+\bibitem{Hartle74} J. B. Hartle, Tidal shapes and shifts on rotating black holes, \emph{Physical Review D} \textbf{9} (1974), 2749--2759, doi:10.1103/PhysRevD.9.2749.
+
+\bibitem{HawkingHartle72} S. W. Hawking and J. B. Hartle, Energy and angular momentum flow into a black hole, \emph{Communications in Mathematical Physics} \textbf{27} (1972), 283--290, doi:10.1007/BF01645515.
+
+\bibitem{Hinderer08} T. Hinderer, Tidal Love Numbers of Neutron Stars, \emph{The Astrophysical Journal} \textbf{677} (2008), 1216--1220, doi:10.1086/533487.
+
+\bibitem{HindererLackeyLangRead10} T. Hinderer, B. D. Lackey, R. N. Lang, and J. S. Read, Tidal deformability of neutron stars with realistic equations of state and their gravitational wave signatures in binary inspiral, \emph{Physical Review D} \textbf{81} (2010), 123016, doi:10.1103/PhysRevD.81.123016.
+
+\bibitem{HuiJoycePencoSantoniSolomon21} L. Hui, A. Joyce, R. Penco, L. Santoni, and A. R. Solomon, Static response and Love numbers of Schwarzschild black holes, \emph{Journal of Cosmology and Astroparticle Physics} \textbf{2021} (2021), no.~04, 052, doi:10.1088/1475-7516/2021/04/052.
+
+\bibitem{HuiJoycePencoSantoniSolomon22} L. Hui, A. Joyce, R. Penco, L. Santoni, and A. R. Solomon, Ladder symmetries of black holes. Implications for love numbers and no-hair theorems, \emph{Journal of Cosmology and Astroparticle Physics} \textbf{2022} (2022), no.~01, 032, doi:10.1088/1475-7516/2022/01/032.
+
+\bibitem{IvanovZhou23} M. M. Ivanov and Z. Zhou, Vanishing of Black Hole Tidal Love Numbers from Scattering Amplitudes, \emph{Physical Review Letters} \textbf{130} (2023), 091403, doi:10.1103/PhysRevLett.130.091403.
+
+\bibitem{KolSmolkin12} B. Kol and M. Smolkin, Black hole stereotyping: induced gravito-static polarization, \emph{Journal of High Energy Physics} \textbf{2012} (2012), no.~2, 10, doi:10.1007/JHEP02(2012)010.
+
+\bibitem{LandryPoisson15} P. Landry and E. Poisson, Tidal deformation of a slowly rotating material body: External metric, \emph{Physical Review D} \textbf{91} (2015), 104018, doi:10.1103/PhysRevD.91.104018.
+
+\bibitem{LeTiecCasals21} A. Le Tiec and M. Casals, Spinning Black Holes Fall in Love, \emph{Physical Review Letters} \textbf{126} (2021), 131102, doi:10.1103/PhysRevLett.126.131102.
+
+\bibitem{LeTiecCasalsFranzin21} A. Le Tiec, M. Casals, and E. Franzin, Tidal Love numbers of Kerr black holes, \emph{Physical Review D} \textbf{103} (2021), 084021, doi:10.1103/PhysRevD.103.084021.
+
+\bibitem{Love1909} A. E. H. Love, The yielding of the earth to disturbing forces, \emph{Proceedings of the Royal Society of London. Series A, Containing Papers of a Mathematical and Physical Character} \textbf{82} (1909), 73--88, doi:10.1098/rspa.1909.0008.
+
+\bibitem{Maggiore20ET} M. Maggiore et al., Science case for the Einstein telescope, \emph{Journal of Cosmology and Astroparticle Physics} \textbf{2020} (2020), no.~03, 050, doi:10.1088/1475-7516/2020/03/050.
+
+\bibitem{MaselliPaniCardoso18} A. Maselli, P. Pani, V. Cardoso, T. Abdelsalhin, L. Gualtieri, and V. Ferrari, Probing Planckian Corrections at the Horizon Scale with LISA Binaries, \emph{Physical Review Letters} \textbf{120} (2018), 081101, doi:10.1103/PhysRevLett.120.081101.
+
+\bibitem{Page76a} D. N. Page, Particle emission rates from a black hole: Massless particles from an uncharged, nonrotating hole, \emph{Physical Review D} \textbf{13} (1976), 198--206, doi:10.1103/PhysRevD.13.198.
+
+\bibitem{PaniGualtieriFerrari15} P. Pani, L. Gualtieri, and V. Ferrari, Tidal Love numbers of a slowly spinning neutron star, \emph{Physical Review D} \textbf{92} (2015), 124003, doi:10.1103/PhysRevD.92.124003.
+
+\bibitem{Poisson04} E. Poisson, Absorption of mass and angular momentum by a black hole: Time-domain formalisms for gravitational perturbations, and the small-hole or slow-motion approximation, \emph{Physical Review D} \textbf{70} (2004), 084044, doi:10.1103/PhysRevD.70.084044.
+
+\bibitem{Poisson15} E. Poisson, Tidal deformation of a slowly rotating black hole, \emph{Physical Review D} \textbf{91} (2015), 044004, doi:10.1103/PhysRevD.91.044004.
+
+\bibitem{Porto16} R. A. Porto, The effective field theorist's approach to gravitational dynamics, \emph{Physics Reports} \textbf{633} (2016), 1--104, doi:10.1016/j.physrep.2016.04.003.
+
+\bibitem{PostnikovPrakashLattimer10} S. Postnikov, M. Prakash, and J. M. Lattimer, Tidal Love numbers of neutron and self-bound quark stars, \emph{Physical Review D} \textbf{82} (2010), 024016, doi:10.1103/PhysRevD.82.024016.
+
+\bibitem{PressTeukolsky73} W. H. Press and S. A. Teukolsky, Perturbations of a Rotating Black Hole. II. Dynamical Stability of the Kerr Metric, \emph{The Astrophysical Journal} \textbf{185} (1973), 649, doi:10.1086/152445.
+
+\bibitem{ReggeWheeler57} T. Regge and J. A. Wheeler, Stability of a Schwarzschild Singularity, \emph{Physical Review} \textbf{108} (1957), 1063--1069, doi:10.1103/PhysRev.108.1063.
+
+\bibitem{SakethSteinhoffVinesBuonanno23} M. V. S. Saketh, J. Steinhoff, J. Vines, and A. Buonanno, Modeling horizon absorption in spinning binary black holes using effective worldline theory, \emph{Physical Review D} \textbf{107} (2023), 084006, doi:10.1103/PhysRevD.107.084006.
+
+\bibitem{TagoshiManoTakasugi97} H. Tagoshi, S. Mano, and E. Takasugi, Post-Newtonian Expansion of Gravitational Waves from a Particle in Circular Orbits around a Rotating Black Hole: Effects of Black Hole Absorption, \emph{Progress of Theoretical Physics} \textbf{98} (1997), 829--850, doi:10.1143/PTP.98.829.
+
+\bibitem{Teukolsky73} S. A. Teukolsky, Perturbations of a Rotating Black Hole. I. Fundamental Equations for Gravitational, Electromagnetic, and Neutrino-Field Perturbations, \emph{The Astrophysical Journal} \textbf{185} (1973), 635, doi:10.1086/152444.
+
+\bibitem{TeukolskyPress74} S. A. Teukolsky and W. H. Press, Perturbations of a rotating black hole. III - Interaction of the hole with gravitational and electromagnetic radiation, \emph{The Astrophysical Journal} \textbf{193} (1974), 443, doi:10.1086/153180.
+
+\bibitem{Unruh76} W. G. Unruh, Absorption cross section of small black holes, \emph{Physical Review D} \textbf{14} (1976), 3251--3259, doi:10.1103/PhysRevD.14.3251.
+
+\bibitem{YagiYunes13} K. Yagi and N. Yunes, I-Love-Q: Unexpected Universal Relations for Neutron Stars and Quark Stars, \emph{Science} \textbf{341} (2013), 365--368, doi:10.1126/science.1236462.
+
+\bibitem{Zerilli70} F. J. Zerilli, Effective Potential for Even-Parity Regge-Wheeler Gravitational Perturbation Equations, \emph{Physical Review Letters} \textbf{24} (1970), 737--738, doi:10.1103/PhysRevLett.24.737.
+
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: description of the method}, 2026, \mbox{\url{https://github.com/yspennstate/math-brain-public}}.
+
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, November 2026, \mbox{\url{https://doi.org/10.5281/zenodo.24156239}}.
+
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework: description of the method}, 2026, \mbox{\url{https://github.com/yspennstate/brain-framework-public}}.
+
+\end{thebibliography}
+}
+
+\clearpage
+\section*{Notation}
+{\normalsize
+\renewcommand{\arraystretch}{1.16}
+\begin{longtable}{@{} >{\raggedright\arraybackslash}p{0.18\textwidth} >{\raggedright\arraybackslash}p{0.43\textwidth} @{\hspace{12pt}} >{\raggedright\arraybackslash}p{0.14\textwidth} @{\hspace{12pt}} >{\raggedright\arraybackslash}p{0.16\textwidth} @{}}
+\toprule
+\textbf{Symbol} & \textbf{Meaning} & \textbf{Section} & \textbf{Introduced} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Symbol} & \textbf{Meaning} & \textbf{Section} & \textbf{Introduced} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+$D$ & Spacetime dimension $D \ge 4$ & \cref{sec:setup} & \hyperref[nt:dimD]{p.~\pageref*{nt:dimD}} \\[5pt]
+$n$ & Codimension parameter $D - 3 \ge 1$ & \cref{sec:setup} & \hyperref[nt:ncod]{p.~\pageref*{nt:ncod}} \\[5pt]
+$r_s$ & Schwarzschild--Tangherlini event-horizon radius & \cref{sec:setup} & \hyperref[nt:rs]{p.~\pageref*{nt:rs}} \\[5pt]
+$r$ & Areal radial coordinate $r > r_s$ & \cref{sec:setup} & \hyperref[nt:rcoord]{p.~\pageref*{nt:rcoord}} \\[5pt]
+$f_D(r)$ & $D$-dimensional lapse function $1 - (r_s/r)^n$ & \cref{sec:setup} & \hyperref[nt:fD]{p.~\pageref*{nt:fD}} \\[5pt]
+$u$ & Dimensionless radial coordinate $(r/r_s)^n \in (1,\infty)$ & \cref{sec:setup} & \hyperref[nt:ucoord]{p.~\pageref*{nt:ucoord}} \\[5pt]
+$z$ & Rescaled radial variable $2u - 1 \in (1,\infty)$ & \cref{sec:setup} & \hyperref[nt:zcoord]{p.~\pageref*{nt:zcoord}} \\[5pt]
+$M$ & Four-dimensional black-hole or stellar mass & \cref{sec:setup} & \hyperref[nt:Mmass]{p.~\pageref*{nt:Mmass}} \\[5pt]
+$\ell$ & Spherical harmonic multipole degree & \cref{sec:setup} & \hyperref[nt:ell]{p.~\pageref*{nt:ell}} \\[5pt]
+$\hat{\ell}$ & Effective $D$-dimensional multipole index $\ell/(D-3)$ & \cref{sec:setup} & \hyperref[nt:lhat]{p.~\pageref*{nt:lhat}} \\[5pt]
+$s$ & Perturbation field spin weight $s \in \{0,1,2\}$ & \cref{sec:setup} & \hyperref[nt:spin]{p.~\pageref*{nt:spin}} \\[5pt]
+$H(r)$ & Static even-parity (electric) gravitational metric potential & \cref{sec:setup} & \hyperref[eq:elec_metric_ode]{p.~\pageref*{eq:elec_metric_ode}} \\[5pt]
+$k_\ell^{(0,D)}$ & Dimensionless $D$-dimensional static scalar tidal Love number & \cref{sec:setup} & \hyperref[nt:klD]{p.~\pageref*{nt:klD}} \\[5pt]
+$\mathcal{H}_\ell$ & Weighted static associated Legendre Hamiltonian & \cref{sec:darboux} & \hyperref[eq:darboux_ops]{p.~\pageref*{eq:darboux_ops}} \\[5pt]
+$D_\ell^+$ & First-order Darboux raising operator $(z^2-1)\partial_z+(\ell+1)z$ & \cref{sec:darboux} & \hyperref[eq:darboux_ops]{p.~\pageref*{eq:darboux_ops}} \\[5pt]
+$D_\ell^-$ & First-order Darboux lowering operator $-(z^2-1)\partial_z+\ell z$ & \cref{sec:darboux} & \hyperref[eq:darboux_ops]{p.~\pageref*{eq:darboux_ops}} \\[5pt]
+$m$ & Associated Legendre spin order $m \in \{0,1,2\}$ (\Cref{sec:darboux}) & \cref{sec:darboux} & \hyperref[nt:mspin]{p.~\pageref*{nt:mspin}} \\[5pt]
+$P_\ell^m(z)$ & Associated Legendre function of the first kind & \cref{sec:darboux} & \hyperref[nt:Plm]{p.~\pageref*{nt:Plm}} \\[5pt]
+$\psi_1^{(s,\ell)}(u)$ & Horizon-regular static Regge--Wheeler polynomial & \cref{sec:darboux} & \hyperref[eq:rw_poly]{p.~\pageref*{eq:rw_poly}} \\[5pt]
+$\beta_{m+1/2}^{\RG}$ & Exact rational RG beta function at $\hat{\ell}=m+\frac{1}{2}$ & \cref{sec:darboux} & \hyperref[eq:rg_beta_exact]{p.~\pageref*{eq:rg_beta_exact}} \\[5pt]
+$\epsilon$ & Surface compactness gap $r_0/(2M) - 1 > 0$ of an ECO & \cref{sec:eco} & \hyperref[nt:epsgap]{p.~\pageref*{nt:epsgap}} \\[5pt]
+$u_0$ & Dimensionless ECO surface radius $1 + \epsilon$ & \cref{sec:eco} & \hyperref[nt:epsgap]{p.~\pageref*{nt:epsgap}} \\[5pt]
+$\psi_2^{(s,\ell)}(u)$ & Exact decaying Regge--Wheeler second solution & \cref{sec:eco} & \hyperref[eq:wronskian_psi2]{p.~\pageref*{eq:wronskian_psi2}} \\[5pt]
+$R(u)$ & Ratio $\psi_2^{(s,\ell)}(u)/\psi_1^{(s,\ell)}(u)$ of exterior Regge--Wheeler solutions & \cref{sec:eco} & \hyperref[nt:Ru]{p.~\pageref*{nt:Ru}} \\[5pt]
+$Q_\ell(z)$ & Legendre function of the second kind & \cref{sec:eco} & \hyperref[nt:Hell]{p.~\pageref*{nt:Hell}} \\[5pt]
+$W_{\ell-1}(z)$ & Christoffel polynomial associated with $Q_\ell(z)$ & \cref{sec:eco} & \hyperref[nt:Hell]{p.~\pageref*{nt:Hell}} \\[5pt]
+$H_\ell$ & $\ell$-th harmonic number $\sum_{j=1}^\ell j^{-1}$ & \cref{sec:eco} & \hyperref[nt:Hell]{p.~\pageref*{nt:Hell}} \\[5pt]
+$k_\ell^{(s),\Dir}(\epsilon)$ & Exact Dirichlet ECO static tidal Love number & \cref{sec:eco} & \hyperref[eq:eco_dir_exact]{p.~\pageref*{eq:eco_dir_exact}} \\[5pt]
+$k_\ell^{(s),\Neu}(\epsilon)$ & Exact Neumann ECO static tidal Love number & \cref{sec:eco} & \hyperref[eq:eco_neu_exact]{p.~\pageref*{eq:eco_neu_exact}} \\[5pt]
+$C_{\ell,s}$ & Exact subleading harmonic constant in $k_\ell^{(s),\Dir}(\epsilon)$ & \cref{sec:eco} & \hyperref[eq:eco_dir_exact]{p.~\pageref*{eq:eco_dir_exact}} \\[5pt]
+$\kappa$ & Robin surface impedance $\psi'(u_0)/\psi(u_0)$ (\Cref{sec:eco}) & \cref{sec:eco} & \hyperref[nt:kapRob]{p.~\pageref*{nt:kapRob}} \\[5pt]
+$\kappa_*(\epsilon)$ & Unique negative Robin surface-mode resonance pole & \cref{sec:eco} & \hyperref[eq:robin_pole]{p.~\pageref*{eq:robin_pole}} \\[5pt]
+$W(r)$ & Static $\ell=2$ Chandrasekhar Darboux superpotential & \cref{sec:eco} & \hyperref[nt:Wdarb]{p.~\pageref*{nt:Wdarb}} \\[5pt]
+$\psi_{\Zpot}$ & Static even-parity Zerilli master function $(\partial_x+W)\psi_{\RW}$ & \cref{sec:eco} & \hyperref[nt:Wdarb]{p.~\pageref*{nt:Wdarb}} \\[5pt]
+$c_{\Zpot}(\epsilon)$ & Exact static Zerilli-Dirichlet ECO coefficient $-\psi_{\Zpot,1}/\psi_{\Zpot,2}$ & \cref{sec:eco} & \hyperref[nt:cZ]{p.~\pageref*{nt:cZ}} \\[5pt]
+$k_2^{\mathrm{E},\Dir}(\epsilon)$ & Exact even-parity electric Zerilli-Dirichlet ECO Love number & \cref{sec:eco} & \hyperref[eq:electric_eco_exact]{p.~\pageref*{eq:electric_eco_exact}} \\[5pt]
+$\Lambda_{\ECO}^{\mathrm{E},\Dir}(\epsilon)$ & Exact electric Zerilli-Dirichlet ECO tidal deformability & \cref{sec:eco} & \hyperref[eq:electric_eco_exact]{p.~\pageref*{eq:electric_eco_exact}} \\[5pt]
+$C$ & Relativistic stellar compactness $M/R \in (0, 1/2)$ & \cref{sec:fluid} & \hyperref[nt:Ccomp]{p.~\pageref*{nt:Ccomp}} \\[5pt]
+$y_R$ & Exterior surface logarithmic derivative $R H'(R^+)/H(R^+)$ & \cref{sec:fluid} & \hyperref[nt:yR]{p.~\pageref*{nt:yR}} \\[5pt]
+$k_2(C,y_R)$ & Hinderer--Damour--Nagar quadrupolar electric Love number & \cref{sec:fluid} & \hyperref[eq:k2_dn]{p.~\pageref*{eq:k2_dn}} \\[5pt]
+$A(C)$ & Leading numerator coefficient in M\"obius form of $k_2$ & \cref{sec:fluid} & \hyperref[eq:ABPQ_def]{p.~\pageref*{eq:ABPQ_def}} \\[5pt]
+$B(C)$ & Linear-$y_R$ numerator coefficient in M\"obius form of $k_2$ & \cref{sec:fluid} & \hyperref[eq:ABPQ_def]{p.~\pageref*{eq:ABPQ_def}} \\[5pt]
+$P(C)$ & Leading denominator coefficient in M\"obius form of $k_2$ & \cref{sec:fluid} & \hyperref[eq:ABPQ_def]{p.~\pageref*{eq:ABPQ_def}} \\[5pt]
+$Q(C)$ & Linear-$y_R$ denominator coefficient in M\"obius form of $k_2$ & \cref{sec:fluid} & \hyperref[eq:ABPQ_def]{p.~\pageref*{eq:ABPQ_def}} \\[5pt]
+$W_{\mathrm{M}}(C)$ & Exact M\"obius Wronskian $B(C)P(C)-A(C)Q(C)$ & \cref{sec:fluid} & \hyperref[eq:mobius_wronskian]{p.~\pageref*{eq:mobius_wronskian}} \\[5pt]
+$y_{\BH}(C)$ & Exact black-hole vanishing locus $2(1-C)/(1-2C)$ & \cref{sec:fluid} & \hyperref[nt:yBH]{p.~\pageref*{nt:yBH}} \\[5pt]
+$y_{\pole}(C)$ & M\"obius pole $-P(C)/Q(C)$ of $k_2(C,y_R)$ & \cref{sec:fluid} & \hyperref[nt:ypole]{p.~\pageref*{nt:ypole}} \\[5pt]
+$\delta$ & Compactness horizon deficit $1 - 2C \to 0^+$ (\Cref{sec:fluid}) & \cref{sec:fluid} & \hyperref[nt:deltahor]{p.~\pageref*{nt:deltahor}} \\[5pt]
+$y_R^{\ext}$ & Exterior surface logarithmic derivative at $r=R^+$ & \cref{sec:fluid} & \hyperref[nt:yextint]{p.~\pageref*{nt:yextint}} \\[5pt]
+$y_R^{\intt}$ & Interior surface logarithmic derivative at $r=R^-$ & \cref{sec:fluid} & \hyperref[nt:yextint]{p.~\pageref*{nt:yextint}} \\[5pt]
+$\chi$ & Dimensionless Kerr black-hole spin $a/M \in [0,1)$ & \cref{sec:kerr} & \hyperref[nt:chiKerr]{p.~\pageref*{nt:chiKerr}} \\[5pt]
+$\kappa$ & Kerr horizon parameter $\sqrt{1-\chi^2}$ (\Cref{sec:kerr}) & \cref{sec:kerr} & \hyperref[nt:kapKerr]{p.~\pageref*{nt:kapKerr}} \\[5pt]
+$r_\pm$ & Outer and inner Kerr horizon radii $M(1\pm\kappa)$ & \cref{sec:kerr} & \hyperref[nt:rpmKerr]{p.~\pageref*{nt:rpmKerr}} \\[5pt]
+$\Omega_H$ & Kerr event-horizon angular velocity $\chi/(2r_+)$ & \cref{sec:kerr} & \hyperref[nt:OmH]{p.~\pageref*{nt:OmH}} \\[5pt]
+$\omega$ & Harmonic angular frequency of tidal perturbation & \cref{sec:kerr} & \hyperref[nt:omega]{p.~\pageref*{nt:omega}} \\[5pt]
+$m$ & Azimuthal harmonic index $|m|\le\ell$ (\Cref{sec:kerr}) & \cref{sec:kerr} & \hyperref[nt:mazim]{p.~\pageref*{nt:mazim}} \\[5pt]
+$P_+$ & Dimensionless Kerr superradiant parameter~\eqref{eq:Pplus_def} & \cref{sec:kerr} & \hyperref[eq:Pplus_def]{p.~\pageref*{eq:Pplus_def}} \\[5pt]
+$z_K$ & Dimensionless Kerr near-zone radial coordinate $(r-r_+)/(r_+-r_-)$ & \cref{sec:kerr} & \hyperref[nt:zK]{p.~\pageref*{nt:zK}} \\[5pt]
+$\mathcal{F}_{\ell m}^{(s),\mathrm{Kerr}}$ & Complex near-zone Kerr tidal response function & \cref{sec:kerr} & \hyperref[eq:kerr_F_exact]{p.~\pageref*{eq:kerr_F_exact}} \\[5pt]
+$\Gamma_{\ell m s}^{\mathrm{low}}(\omega)$ & Leading low-frequency Kerr greybody absorption probability & \cref{sec:kerr} & \hyperref[eq:fd_greybody_exact]{p.~\pageref*{eq:fd_greybody_exact}} \\[5pt]
+$M_{\tot}$ & Total compact-binary mass $m_1 + m_2$ & \cref{sec:fisher} & \hyperref[nt:Mtot]{p.~\pageref*{nt:Mtot}} \\[5pt]
+$\eta$ & Symmetric binary mass ratio $m_1 m_2 / M_{\tot}^2$ & \cref{sec:fisher} & \hyperref[nt:etasym]{p.~\pageref*{nt:etasym}} \\[5pt]
+$\Lambda_i$ & Dimensionless quadrupolar tidal deformability $\frac{2}{3}k_{2,i}C_i^{-5}$ & \cref{sec:fisher} & \hyperref[nt:Lamdef]{p.~\pageref*{nt:Lamdef}} \\[5pt]
+$\tilde{\Lambda}$ & Combined $5\mathrm{PN}$ binary tidal deformability parameter & \cref{sec:fisher} & \hyperref[eq:Lambda_tilde]{p.~\pageref*{eq:Lambda_tilde}} \\[5pt]
+$f$ & Gravitational-wave frequency in Hz & \cref{sec:fisher} & \hyperref[nt:freq]{p.~\pageref*{nt:freq}} \\[5pt]
+$v$ & Post-Newtonian orbital velocity $(\pi G M_{\tot} f/c^3)^{1/3}$ & \cref{sec:fisher} & \hyperref[nt:vorb]{p.~\pageref*{nt:vorb}} \\[5pt]
+$\delta_H(v)$ & Horizon tidal-heating flux ratio $\dot{E}_H/\dot{E}_\infty$ & \cref{sec:fisher} & \hyperref[nt:deltaH]{p.~\pageref*{nt:deltaH}} \\[5pt]
+$H_5$ & $2.5\mathrm{PN}$ binary horizon tidal-heating coefficient & \cref{sec:fisher} & \hyperref[eq:H5_H8_def]{p.~\pageref*{eq:H5_H8_def}} \\[5pt]
+$H_8$ & $4\mathrm{PN}$ binary horizon tidal-heating coefficient & \cref{sec:fisher} & \hyperref[eq:H5_H8_def]{p.~\pageref*{eq:H5_H8_def}} \\[5pt]
+$v_\times$ & $2.5\mathrm{PN}/5\mathrm{PN}$ phase-dominance crossover velocity $(80|H_5|/(117|\tilde{\Lambda}|))^{1/5}$ & \cref{sec:fisher} & \hyperref[nt:vtimes]{p.~\pageref*{nt:vtimes}} \\[5pt]
+$\Psi(f)$ & Stationary-phase frequency-domain gravitational-wave phase & \cref{sec:fisher} & \hyperref[nt:PsiSPA]{p.~\pageref*{nt:PsiSPA}} \\[5pt]
+$S_n(f)$ & One-sided detector noise power spectral density & \cref{sec:fisher} & \hyperref[nt:Snf]{p.~\pageref*{nt:Snf}} \\[5pt]
+$\rho_{\insp}$ & Total inspiral matched-filter signal-to-noise ratio & \cref{sec:fisher} & \hyperref[nt:rhoinsp]{p.~\pageref*{nt:rhoinsp}} \\[5pt]
+$w(f)$ & Inspiral Fisher-matrix frequency weight $f^{-7/3}S_n(f)^{-1}$ & \cref{sec:fisher} & \hyperref[nt:wf]{p.~\pageref*{nt:wf}} \\[5pt]
+$\langle a,b\rangle_w$ & Normalized Fisher inner product with respect to $w(f)$ & \cref{sec:fisher} & \hyperref[nt:innerw]{p.~\pageref*{nt:innerw}} \\[5pt]
+$\sigma_\theta$ & Marginalized three-parameter Fisher $1\sigma$ uncertainty on $\theta$ & \cref{sec:fisher} & \hyperref[eq:fisher_marg]{p.~\pageref*{eq:fisher_marg}} \\
+\end{longtable}
+}
+
+\end{document}
